@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dominion QA Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <section id="welcomeScreen" class="welcome-screen">
+      <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+        <h1 id="welcomeTitle">Dominion QA Prototype</h1>
+        <p>Start a new tournament run, set your opening seed if you want one, and climb through 15 rounds.</p>
+        <label class="seed-field" for="seedInput">
+          <span>Seed</span>
+          <input id="seedInput" name="seed" type="text" autocomplete="off" spellcheck="false" placeholder="Leave blank for a generated seed" />
+        </label>
+        <div class="welcome-actions">
+          <button id="continueGameBtn" type="button" hidden>Continue Run</button>
+          <button id="startGameBtn" class="next-action" type="button">Start New Game</button>
+        </div>
+        <p id="continueGameNote" class="welcome-subnote" hidden></p>
+      </div>
+    </section>
+
+    <main class="app">
+      <section class="panel table-status-panel">
+        <details id="tableStatusPanel" class="table-status-details">
+          <summary class="table-status-summary">
+            <div class="table-status-summary-copy">
+              <span class="table-status-kicker">Table Status</span>
+              <strong>Dominion QA Prototype</strong>
+            </div>
+            <div id="tableStatusMeta" class="table-status-meta" aria-live="polite"></div>
+          </summary>
+          <div class="table-status-body">
+            <section class="header-row">
+              <header class="header panel">
+                <span class="header-kicker">Dominion QA Prototype</span>
+                <div class="header-matchup">
+                  <div id="headerTeamLogo" class="header-team-logo-shell" aria-hidden="true"></div>
+                  <div class="header-matchup-copy">
+                    <h1 id="headerTitle">Upcoming matchup</h1>
+                    <p id="headerDescription">Fresh deck each round, 15 rounds per run with seeded bosses and wildcard matchups, and no between-round powerups for now.</p>
+                  </div>
+                </div>
+                <button id="openGlossaryBtn" class="glossary-link" type="button" aria-haspopup="dialog">Card Glossary</button>
+              </header>
+
+              <section class="panel run-corner">
+                <div class="run-head">
+                  <h2>Tournament</h2>
+                  <p class="seed-note"><strong>Seed:</strong> <span id="activeSeed"></span></p>
+                </div>
+                <div id="runModule"></div>
+                <button id="restartBtn" class="run-reset-btn" type="button">New Run</button>
+              </section>
+            </section>
+
+            <section class="panel team-strip-panel">
+              <div class="team-strip-head">
+                <h2>Run Progress</h2>
+                <p id="activeTeamSummary" class="team-strip-summary"></p>
+              </div>
+              <div id="teamMiniRow" class="team-mini-row" aria-live="polite"></div>
+              <div id="turnTriggerSummary" class="turn-trigger-summary" aria-live="polite"></div>
+            </section>
+          </div>
+        </details>
+      </section>
+
+      <section class="round-reveal-panel" aria-label="Mascot progress draft">
+        <div id="roundRevealRow" class="round-reveal-row" aria-label="Tournament mascot progress"></div>
+      </section>
+
+      <section class="panel hand-panel">
+        <div class="hand-panel-top">
+          <div class="turn-banner-wrap">
+            <button id="turnBanner" class="turn-banner" type="button"></button>
+            <p id="turnBannerDetail" class="turn-banner-detail" aria-live="polite"></p>
+          </div>
+          <div id="resourceBar" class="resource-bar" aria-live="polite"></div>
+        </div>
+        <h2 id="handHeading" class="sr-only">Hand</h2>
+        <div class="hand-layout">
+          <div id="handDeckPile" class="mini-pile" aria-label="Deck pile"></div>
+          <div id="hand" class="card-grid hand-grid" role="list" aria-labelledby="handHeading"></div>
+          <div id="handDiscardPile" class="mini-pile" aria-label="Discard pile"></div>
+        </div>
+        <div id="inPlayRow" class="inplay-row"></div>
+        <div id="handModeBar" class="selection-bar" hidden></div>
+        <div id="revealedRow" class="revealed-row" hidden></div>
+      </section>
+
+      <section class="layout">
+        <section class="panel supply-panel">
+          <h2 id="supplyHeading">Supply</h2>
+          <div id="market" class="card-grid" role="list" aria-labelledby="supplyHeading"></div>
+        </section>
+
+        <aside class="side">
+          <section class="panel controls-panel">
+            <h2>Next Move</h2>
+            <div id="prompt" class="prompt" aria-live="polite"></div>
+            <div id="choiceButtons" class="choice-buttons"></div>
+            <div id="phaseModule"></div>
+            <div class="controls">
+              <button id="advanceBtn" type="button">Advance</button>
+            </div>
+          </section>
+
+          <section class="panel accordion-panel stash-panel" hidden>
+            <details id="teamAccordion" open>
+              <summary>Stash (Disabled)</summary>
+              <div id="teamLineup" class="lineup-grid accordion-content" aria-live="polite"></div>
+            </details>
+          </section>
+
+          <section class="panel accordion-panel helpers-panel" hidden>
+            <details id="storyAccordion">
+              <summary>Helpers (Disabled)</summary>
+              <div id="teamSupport" class="global-stack accordion-content" aria-live="polite"></div>
+            </details>
+          </section>
+
+          <section class="panel accordion-panel deck-panel">
+            <details id="deckAccordion">
+              <summary>Deck State</summary>
+              <div id="zones" class="zones accordion-content"></div>
+            </details>
+          </section>
+
+          <section class="panel accordion-panel log-panel">
+            <details id="logAccordion">
+              <summary>Log</summary>
+              <div id="log" class="log accordion-content" aria-live="polite"></div>
+            </details>
+          </section>
+        </aside>
+      </section>
+    </main>
+
+    <section id="glossaryModal" class="glossary-modal" hidden>
+      <div class="glossary-card" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+        <div class="glossary-head">
+          <h2 id="glossaryTitle">Card Glossary</h2>
+          <button id="closeGlossaryBtn" type="button">Close</button>
+        </div>
+        <div id="glossaryContent" class="glossary-content"></div>
+      </div>
+    </section>
+
+    <section id="outcomeModal" class="outcome-modal" hidden>
+      <div id="outcomeContent" class="outcome-card" role="dialog" aria-modal="true" aria-live="assertive"></div>
+    </section>
+
+    <section id="playerModal" class="player-modal" hidden>
+      <div id="playerModalContent" class="player-modal-card" role="dialog" aria-modal="true" aria-labelledby="playerModalTitle">
+        <div class="player-modal-head">
+          <h2 id="playerModalTitle">Player Card</h2>
+          <button id="closePlayerModalBtn" type="button">Close</button>
+        </div>
+        <div id="playerModalBody"></div>
+      </div>
+    </section>
+
+    <script src="app.bundle.js"></script>
+  </body>
+</html>
