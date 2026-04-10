@@ -7,7 +7,7 @@ const TOURNAMENT_ROUNDS = Math.min(15, authoredRoundDefs.length);
 const FIXED_WARMUP_NAME = "Wallberry Warmups";
 const FINAL_BOSS_NAME = "Silver Creek Lockdowns";
 const ROTATING_BOSS_NAMES = ["Goldmarsh Silverscreens", "Summerset Superteam", "Crown City Executives", "Easton Rebrands"];
-const RANDOM_ROUND_SLOTS = new Set([2, 10, 14]);
+const RANDOM_ROUND_SLOTS = new Set([3, 10, 14]);
 const BOSS_ROUND_SLOTS = [6, 12];
 
 function roundIndexByName(name) {
@@ -21,7 +21,7 @@ function buildRandomKingdom(seed, round) {
 function buildRandomRoundConfig(seed, round) {
   const { maxTurns, target } = deriveWinConditions(round);
   return {
-    name: `Wildcard Round ${round}`,
+    name: `Wildcard Matchup ${round}`,
     text: "A fully random kingdom with no authored matchup script.",
     target,
     maxTurns,
@@ -528,7 +528,7 @@ function createRoundState(baseState, round, logMessage) {
   state.deckSources = startingDeckPairs.map((entry) => entry.source);
 
   state = drawMany(state, 5 + openingDraw);
-  return addLog(state, logMessage || `Round ${round} started. Reach ${target} VP within ${maxTurns} turns.`);
+  return addLog(state, logMessage || `Game ${round} tipped off. Reach ${target} PTS within ${maxTurns} possessions.`);
 }
 
 function createBaseState(seedInput = "") {
@@ -578,7 +578,7 @@ function createBaseState(seedInput = "") {
 
 export function createInitialState(seedInput = "") {
   const baseState = createBaseState(seedInput);
-  return createRoundState(baseState, 1, "Tournament run started.");
+  return createRoundState(baseState, 1, "Season tipped off.");
 }
 
 function applyTurnStartEffects(state) {
@@ -589,7 +589,7 @@ function applyTurnStartEffects(state) {
         ...nextState,
         coins: nextState.coins + 1
       },
-      "Practice Rhythm added +1 Coin on the 5th hand cadence."
+      "Practice Rhythm added +1 Momentum on the 5th-possession cadence."
     );
   }
   return nextState;
@@ -637,7 +637,7 @@ function endRunLoss(state) {
       runResult: "loss",
       lossShop: null
     },
-    `Tournament run ended on round ${state.round}.`
+    `Season ended in game ${state.round}.`
   );
 }
 
@@ -645,9 +645,9 @@ function handleRoundLoss(state) {
   if (hasActiveHelper(state, "comebackTape")) {
     const restarted = consumeHelper(state, "comebackTape");
     return createRoundState(
-      addLog(restarted, "Comeback Tape prevented elimination. Replay the round."),
+      addLog(restarted, "Comeback Tape prevented elimination. Replay the matchup."),
       restarted.round,
-      `Round ${restarted.round} replayed after a saved loss.`
+      `Game ${restarted.round} replayed after a saved loss.`
     );
   }
 
@@ -661,7 +661,7 @@ function handleRoundLoss(state) {
           canContinue: false
         }
       },
-      "Out of turns before reaching the VP goal. Spend banked assets to stay alive, or end the run."
+      "Out of possessions before reaching the point target. Spend banked assets to stay alive, or end the season."
     );
   }
 
@@ -693,7 +693,7 @@ function applyRoundWinState(nextState, previousState = null) {
         gameOver: true,
         runResult: "champion"
       },
-      `Championship secured with ${scoreGame(updatedState)} VP.`
+      `Championship secured with ${scoreGame(updatedState)} points.`
     );
   }
 
@@ -712,7 +712,7 @@ function applyRoundWinState(nextState, previousState = null) {
     ? rewardState
     : addLog(
         rewardState,
-        `Round ${updatedState.round} won with ${scoreGame(updatedState)} VP. Banked ${bankGainTurns} turn${bankGainTurns === 1 ? "" : "s"} and ${bankGainVp} VP.`
+        `Game ${updatedState.round} won with ${scoreGame(updatedState)} points. Banked ${bankGainTurns} possession${bankGainTurns === 1 ? "" : "s"} and ${bankGainVp} points.`
       );
 }
 
@@ -765,9 +765,9 @@ function selectedIndicesForPending(pending) {
 function pendingChoiceLabel(optionId) {
   return {
     cards: "+1 Card",
-    actions: "+1 Action",
-    buys: "+1 Buy",
-    coins: "+1 Coin"
+    actions: "+1 Play",
+    buys: "+1 Add",
+    coins: "+1 Momentum"
   }[optionId] || optionId;
 }
 
@@ -1048,7 +1048,7 @@ function finishPendingSelection(state) {
     if (!selectedCount) {
       return addLog(
         { ...state, pending: null },
-        state.pending.noCopper ? "Moneylender had no Copper to trash." : "Moneylender skipped."
+        state.pending.noCopper ? "Flagrant had no Hustle to trash." : "Flagrant skipped."
       );
     }
     const { nextHand, nextHandSources, selectedCardIds, selectedSources } = removeSelectedHandCards(state, selectedIndices);
@@ -1063,7 +1063,7 @@ function finishPendingSelection(state) {
         coins: state.coins + 3,
         pending: null
       },
-      "Moneylender trashed Copper for +3 Coins."
+      "Flagrant trashed Hustle for +3 Momentum."
     );
   }
 
@@ -1083,7 +1083,7 @@ function finishPendingSelection(state) {
       (cardId) => canGain(nextState, cardId, maxCost) && matchesGainRestriction(cardId, { type: "type", value: "treasure" })
     );
     if (!hasTarget) {
-      return addLog({ ...nextState, pending: null }, "Mine found no Treasure gain target.");
+      return addLog({ ...nextState, pending: null }, "Fadeaway found no resource gain target.");
     }
     return addLog(
       {
@@ -1096,7 +1096,7 @@ function finishPendingSelection(state) {
           gainRestriction: { type: "type", value: "treasure" }
         }
       },
-      `Trashed ${cardDefs[trashedId].name}. Gain a Treasure costing up to ${maxCost} to your hand for Mine.`
+      `Trashed ${cardDefs[trashedId].name}. Gain a Resource card costing up to ${maxCost} to your hand for Fadeaway.`
     );
   }
 
@@ -1191,7 +1191,7 @@ function finishLibrary(state, aside) {
       discardSources: [...state.discardSources, ...aside.map((entry) => entry.source)],
       pending: null
     },
-    `Library set aside ${aside.length} Action card${aside.length === 1 ? "" : "s"}.`
+    `Heatcheck set aside ${aside.length} Play card${aside.length === 1 ? "" : "s"}.`
   );
 }
 
@@ -1311,7 +1311,7 @@ function resolvePendingMarket(state, cardId) {
 
   return addLog(
     { ...gainCard(state, cardId, state.pending.targetZone), pending: null },
-    `${cardDefs[state.pending.sourceCardId]?.name || "Action"} gained ${cardDefs[cardId].name} to ${destination}.`
+    `${cardDefs[state.pending.sourceCardId]?.name || "Play"} added ${cardDefs[cardId].name} to ${destination}.`
   );
 }
 
@@ -1545,7 +1545,7 @@ export function pendingPrompt(state) {
   }
   if (state.pending.type === "gainChoice") {
     const destination = state.pending.targetZone === "deck" ? "to top of deck" : state.pending.targetZone === "hand" ? "to hand" : "to discard";
-    return `${sourceName}: gain a supply card costing up to ${state.pending.maxCost} ${destination}.`;
+    return `${sourceName}: add a board card costing up to ${state.pending.maxCost} ${destination}.`;
   }
   if (state.pending.type === "trashAny") {
     return `${sourceName}: select up to ${state.pending.remaining} cards in your hand to trash, then confirm or done.`;
@@ -1555,11 +1555,11 @@ export function pendingPrompt(state) {
   }
   if (state.pending.type === "moneylender") {
     return state.pending.noCopper
-      ? `${sourceName}: no Copper is in your hand, so there is nothing to trash. Skip to continue.`
-      : `${sourceName}: select a Copper to trash for +3 Coins, then confirm or skip.`;
+      ? `${sourceName}: no Hustle is in your hand, so there is nothing to trash. Skip to continue.`
+      : `${sourceName}: select a Hustle card to trash for +3 Momentum, then confirm or skip.`;
   }
   if (state.pending.type === "mineTrash") {
-    return `${sourceName}: select a Treasure in your hand to trash, then confirm to gain a Treasure to hand.`;
+    return `${sourceName}: select a Resource card in your hand to trash, then confirm to gain a Resource card to hand.`;
   }
   if (state.pending.type === "topdeckFromHand") {
     return `${sourceName}: select a card in your hand to put on top of your deck, then confirm.`;
@@ -1602,39 +1602,39 @@ export function playerMessage(state) {
   if (state.reward) {
     const stashable = eligibleStashIndices(state).length;
     return stashable
-      ? "Round won. Choose a stash card from your final hand or buy one helper."
-      : "Round won. No stashable card is available, so buy one helper if you can afford it.";
+      ? "Game won. Choose a stash card from your final hand or buy one helper."
+      : "Game won. No stashable card is available, so buy one helper if you can afford it.";
   }
   if (state.lossShop) {
-    return "You ran out of turns. Spend banked assets to stay alive, or end the run.";
+    return "You ran out of possessions. Spend banked assets to stay alive, or end the season.";
   }
   if (state.roundPreview) {
-    return "Review the scouting report, then begin when ready.";
+    return "Review the scouting report, then tip off when ready.";
   }
   if (state.pending) {
     return pendingPrompt(state);
   }
   if (state.gameOver) {
-    return state.runResult === "champion" ? "Tournament complete. Start a new run when ready." : "Run over. Start a new run when ready.";
+    return state.runResult === "champion" ? "Championship complete. Start a new season when ready." : "Season over. Start a new season when ready.";
   }
   if (state.phase === "action") {
     const hasActionInHand = state.hand.some((id) => cardDefs[id].type === "action");
     if (state.actions <= 0) {
-      return "You have no Actions left. Advance to Buy phase.";
+      return "You have no Plays left. Advance to Adjustments.";
     }
     if (!hasActionInHand) {
-      return "You have no Action cards to play. Advance to Buy phase.";
+      return "You have no Play cards available. Advance to Adjustments.";
     }
-    return "Play an Action card, or advance to Buy phase.";
+    return "Play a card, or advance to Adjustments.";
   }
   if (state.buys <= 0) {
-    return "You have used all your Buys. Proceed to next turn.";
+    return "You have used all your Adds. Proceed to the next possession.";
   }
   const canAffordAny = marketIds(state).some((id) => (state.supply[id] || 0) > 0 && currentCardCost(state, id) <= state.coins);
   if (!canAffordAny) {
-    return "You cannot afford any Supply cards. Proceed to next turn.";
+    return "Nothing on the board is in range right now. Proceed to the next possession.";
   }
-  return "Buy a card from Supply or advance to next turn.";
+  return "Add a card from the board or advance to the next possession.";
 }
 
 export function canBuy(state, cardId) {
@@ -1662,7 +1662,7 @@ function beginNextRound(state) {
       log: state.log
     },
     state.round + 1,
-    `Round ${state.round + 1} started. Reach ${roundConfigForState(state, state.round + 1).target} VP within ${roundConfigForState(state, state.round + 1).maxTurns} turns.`
+    `Game ${state.round + 1} tipped off. Reach ${roundConfigForState(state, state.round + 1).target} PTS within ${roundConfigForState(state, state.round + 1).maxTurns} possessions.`
   );
 }
 
@@ -1681,7 +1681,7 @@ function chooseStashReward(state, zone, index) {
       stash: [...state.stash, cardId],
       reward: null
     },
-    `Stashed ${cardDefs[cardId].name} for future rounds.`
+    `Stashed ${cardDefs[cardId].name} for future matchups.`
   );
   return beginNextRound(nextState);
 }
@@ -1708,7 +1708,7 @@ function buyHelperReward(state, helperId) {
       ],
       reward: null
     },
-    `Bought helper ${helper.name} for ${helper.cost} banked turn${helper.cost === 1 ? "" : "s"}.`
+    `Bought helper ${helper.name} for ${helper.cost} banked possession${helper.cost === 1 ? "" : "s"}.`
   );
   return beginNextRound(nextState);
 }
@@ -1732,7 +1732,7 @@ function continueAfterRescue(state) {
     helperState: helperRoundState(state)
   };
 
-  return applyTurnStartEffects(drawMany(addLog(reset, "Overtime begins."), 5));
+  return applyTurnStartEffects(drawMany(addLog(reset, "Overtime possession begins."), 5));
 }
 
 function buyRescueHelper(state, helperId) {
@@ -1753,7 +1753,7 @@ function buyRescueHelper(state, helperId) {
     return createRoundState(
       spentState,
       spentState.round,
-      `${helper.name} restarted round ${spentState.round}.`
+      `${helper.name} restarted game ${spentState.round}.`
     );
   }
 
@@ -1762,7 +1762,7 @@ function buyRescueHelper(state, helperId) {
       ...spentState,
       maxTurns: spentState.maxTurns + helper.turnsAdded
     };
-    const extraTurnLabel = helper.turnsAdded === 1 ? "1 extra turn" : `${helper.turnsAdded} extra turns`;
+    const extraTurnLabel = helper.turnsAdded === 1 ? "1 extra possession" : `${helper.turnsAdded} extra possessions`;
     return addLog(
       {
         ...updatedState,
@@ -1771,7 +1771,7 @@ function buyRescueHelper(state, helperId) {
           canContinue: updatedState.maxTurns > updatedState.turn
         }
       },
-      `${helper.name} added ${extraTurnLabel}. Turn budget is now ${updatedState.turn}/${updatedState.maxTurns}.`
+      `${helper.name} added ${extraTurnLabel}. Possession budget is now ${updatedState.turn}/${updatedState.maxTurns}.`
     );
   }
 
@@ -1832,7 +1832,7 @@ export function reduceGame(state, action) {
         break;
       }
       if (state.phase === "action") {
-        nextState = addLog(autoPlayTreasures({ ...state, phase: "buy" }), "Entered buy phase. Treasures auto-played.");
+        nextState = addLog(autoPlayTreasures({ ...state, phase: "buy" }), "Entered adjustments. Resource cards auto-played.");
         break;
       }
       nextState = startNextTurn(state);
@@ -1856,7 +1856,7 @@ export function reduceGame(state, action) {
     case "SKIP_REWARD":
       return state.reward ? beginNextRound({ ...state, reward: null }) : state;
     case "DISMISS_ROUND_PREVIEW":
-      return state.roundPreview ? addLog({ ...state, roundPreview: null }, `Round ${state.round} tips off.`) : state;
+      return state.roundPreview ? addLog({ ...state, roundPreview: null }, `Game ${state.round} tips off.`) : state;
     default:
       return state;
   }

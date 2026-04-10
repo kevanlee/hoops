@@ -81,63 +81,63 @@ const KINGDOM_COUNT = 10;
 const cardDefs = {
   copper: {
     id: "copper",
-    name: "Copper",
+    name: "Hustle",
     type: "treasure",
     cost: 0,
     treasure: 1,
-    text: "+1 Coin"
+    text: "+1 Momentum"
   },
   silver: {
     id: "silver",
-    name: "Silver",
+    name: "Chemistry",
     type: "treasure",
     cost: 3,
     treasure: 2,
-    text: "+2 Coins"
+    text: "+2 Momentum"
   },
   gold: {
     id: "gold",
-    name: "Gold",
+    name: "Clutch",
     type: "treasure",
     cost: 6,
     treasure: 3,
-    text: "+3 Coins"
+    text: "+3 Momentum"
   },
   estate: {
     id: "estate",
-    name: "Estate",
+    name: "Layup",
     type: "victory",
     cost: 2,
     vp: 1,
-    text: "1 VP"
+    text: "1 Point"
   },
   duchy: {
     id: "duchy",
-    name: "Duchy",
+    name: "And-1",
     type: "victory",
     cost: 5,
     vp: 3,
-    text: "3 VP"
+    text: "3 Points"
   },
   province: {
     id: "province",
-    name: "Province",
+    name: "Logo 3",
     type: "victory",
     cost: 8,
     vp: 6,
-    text: "6 VP"
+    text: "6 Points"
   },
   gardens: {
     id: "gardens",
-    name: "Gardens",
+    name: "Fast Break",
     type: "victory",
     cost: 4,
-    text: "Worth 1 VP per 10 cards in your deck.",
+    text: "Worth 1 point per 10 cards in your deck.",
     vpDynamic: "gardens"
   },
   chapel: {
     id: "chapel",
-    name: "Chapel",
+    name: "Posterize",
     type: "action",
     cost: 2,
     effect: { special: "chapel" },
@@ -145,31 +145,31 @@ const cardDefs = {
   },
   cellar: {
     id: "cellar",
-    name: "Cellar",
+    name: "Crossover",
     type: "action",
     cost: 2,
     effect: { actions: 1, special: "cellar" },
-    text: "+1 Action. Discard any number of cards, then draw that many."
+    text: "+1 Play. Discard any number of cards, then draw that many."
   },
   harbinger: {
     id: "harbinger",
-    name: "Harbinger",
+    name: "Turnover",
     type: "action",
     cost: 3,
     effect: { cards: 1, actions: 1, special: "harbinger" },
-    text: "+1 Card, +1 Action. Put a card from your discard pile onto your deck."
+    text: "+1 Card, +1 Play. Put a card from your discard pile onto your deck."
   },
   village: {
     id: "village",
-    name: "Village",
+    name: "Boomshakalaka",
     type: "action",
     cost: 3,
     effect: { cards: 1, actions: 2 },
-    text: "+1 Card, +2 Actions"
+    text: "+1 Card, +2 Plays"
   },
   smithy: {
     id: "smithy",
-    name: "Smithy",
+    name: "3 in the Key",
     type: "action",
     cost: 4,
     effect: { cards: 3 },
@@ -177,31 +177,31 @@ const cardDefs = {
   },
   market: {
     id: "market",
-    name: "Market",
+    name: "Pick & Roll",
     type: "action",
     cost: 5,
     effect: { cards: 1, actions: 1, buys: 1, coins: 1 },
-    text: "+1 Card, +1 Action, +1 Buy, +1 Coin"
+    text: "+1 Card, +1 Play, +1 Add, +1 Momentum"
   },
   festival: {
     id: "festival",
-    name: "Festival",
+    name: "Screen",
     type: "action",
     cost: 5,
     effect: { actions: 2, buys: 1, coins: 2 },
-    text: "+2 Actions, +1 Buy, +2 Coins"
+    text: "+2 Plays, +1 Add, +2 Momentum"
   },
   laboratory: {
     id: "laboratory",
-    name: "Laboratory",
+    name: "Spacing",
     type: "action",
     cost: 5,
     effect: { cards: 2, actions: 1 },
-    text: "+2 Cards, +1 Action"
+    text: "+2 Cards, +1 Play"
   },
   workshop: {
     id: "workshop",
-    name: "Workshop",
+    name: "Shootaround",
     type: "action",
     cost: 3,
     effect: { special: "gainToTopDeckMaxCost", maxCost: 4 },
@@ -209,7 +209,7 @@ const cardDefs = {
   },
   remodel: {
     id: "remodel",
-    name: "Remodel",
+    name: "Hook Shot",
     type: "action",
     cost: 4,
     effect: { special: "remodel" },
@@ -217,63 +217,63 @@ const cardDefs = {
   },
   conspirator: {
     id: "conspirator",
-    name: "Conspirator",
+    name: "Rebound",
     type: "action",
     cost: 4,
     effect: { coins: 2, special: "conspirator" },
-    text: "+2 Coins. If you've played at least 2 Actions before this one this turn: +1 Card, +1 Action."
+    text: "+2 Momentum. If you've played at least 2 Plays before this one this possession: +1 Card, +1 Play."
   },
   marketSquare: {
     id: "marketSquare",
-    name: "Market Square",
+    name: "Alley Oop",
     type: "action",
     cost: 3,
     effect: { cards: 1, actions: 1, coins: 1 },
-    text: "+1 Card, +1 Action, +1 Coin"
+    text: "+1 Card, +1 Play, +1 Momentum"
   },
   councilRoom: {
     id: "councilRoom",
-    name: "Council Room",
+    name: "Timeout",
     type: "action",
     cost: 5,
     effect: { cards: 4, buys: 1 },
-    text: "+4 Cards, +1 Buy"
+    text: "+4 Cards, +1 Add"
   },
   forge: {
     id: "forge",
-    name: "Forge",
+    name: "Deep Bag",
     type: "action",
     cost: 5,
     effect: { cards: 1, coins: 3 },
-    text: "+1 Card, +3 Coins"
+    text: "+1 Card, +3 Momentum"
   },
   mint: {
     id: "mint",
-    name: "Mint",
+    name: "Dime",
     type: "action",
     cost: 4,
     effect: { coins: 3 },
-    text: "+3 Coins"
+    text: "+3 Momentum"
   },
   countingHouse: {
     id: "countingHouse",
-    name: "Counting House",
+    name: "Scoreboard",
     type: "action",
     cost: 6,
     effect: { buys: 2, coins: 2 },
-    text: "+2 Buys, +2 Coins"
+    text: "+2 Adds, +2 Momentum"
   },
   planning: {
     id: "planning",
-    name: "Planning",
+    name: "Stepback",
     type: "action",
     cost: 3,
     effect: { actions: 2, coins: 1 },
-    text: "+2 Actions, +1 Coin"
+    text: "+2 Plays, +1 Momentum"
   },
   expansion: {
     id: "expansion",
-    name: "Expansion",
+    name: "Benchwarmer",
     type: "action",
     cost: 5,
     effect: { special: "gainToTopDeckMaxCost", maxCost: 5 },
@@ -281,7 +281,7 @@ const cardDefs = {
   },
   rebrand: {
     id: "rebrand",
-    name: "Rebrand",
+    name: "Trade Deadline",
     type: "action",
     cost: 5,
     effect: { special: "remodelPlus" },
@@ -293,67 +293,67 @@ const cardDefs = {
     type: "action",
     cost: 6,
     effect: { cards: 2, actions: 2 },
-    text: "+2 Cards, +2 Actions"
+    text: "+2 Cards, +2 Plays"
   },
   grandMarket: {
     id: "grandMarket",
-    name: "Grand Market",
+    name: "Jam",
     type: "action",
     cost: 6,
     effect: { cards: 1, actions: 1, buys: 1, coins: 2 },
-    text: "+1 Card, +1 Action, +1 Buy, +2 Coins"
+    text: "+1 Card, +1 Play, +1 Add, +2 Momentum"
   },
   vassal: {
     id: "vassal",
-    name: "Vassal",
+    name: "Dribble",
     type: "action",
     cost: 3,
     effect: { coins: 2, special: "vassal" },
-    text: "+2 Coins. Reveal the top card of your deck. If it is an Action, you may play it; otherwise discard it."
+    text: "+2 Momentum. Reveal the top card of your deck. If it is a Play, you may play it; otherwise discard it."
   },
   moneylender: {
     id: "moneylender",
-    name: "Moneylender",
+    name: "Flagrant",
     type: "action",
     cost: 4,
     effect: { special: "moneylender" },
-    text: "You may trash a Copper from your hand for +3 Coins."
+    text: "You may trash a Hustle from your hand for +3 Momentum."
   },
   mine: {
     id: "mine",
-    name: "Mine",
+    name: "Fadeaway",
     type: "action",
     cost: 5,
     effect: { special: "mine" },
-    text: "Trash a Treasure from your hand. Gain a Treasure costing up to 3 more to your hand."
+    text: "Trash a Resource card from your hand. Gain a Resource card costing up to 3 more to your hand."
   },
   library: {
     id: "library",
-    name: "Library",
+    name: "Heatcheck",
     type: "action",
     cost: 5,
     effect: { special: "library" },
-    text: "Draw until you have 7 cards in hand, skipping Action cards you choose to set aside. Discard the set aside cards after."
+    text: "Draw until you have 7 cards in hand, skipping Play cards you choose to set aside. Discard the set aside cards after."
   },
   steward: {
     id: "steward",
-    name: "Steward",
+    name: "Floor General",
     type: "action",
     cost: 3,
     effect: { special: "steward" },
-    text: "Choose one: +2 Cards; or +2 Coins; or trash 2 cards from your hand."
+    text: "Choose one: +2 Cards; or +2 Momentum; or trash 2 cards from your hand."
   },
   pawn: {
     id: "pawn",
-    name: "Pawn",
+    name: "Splash",
     type: "action",
     cost: 2,
     effect: { special: "pawn" },
-    text: "Choose 2 different: +1 Card; +1 Action; +1 Buy; +1 Coin."
+    text: "Choose 2 different: +1 Card; +1 Play; +1 Add; +1 Momentum."
   },
   courtyard: {
     id: "courtyard",
-    name: "Courtyard",
+    name: "Half Court Set",
     type: "action",
     cost: 2,
     effect: { cards: 3, special: "courtyard" },
@@ -361,35 +361,35 @@ const cardDefs = {
   },
   warehouse: {
     id: "warehouse",
-    name: "Warehouse",
+    name: "Buckets",
     type: "action",
     cost: 3,
     effect: { cards: 3, actions: 1, special: "warehouse" },
-    text: "+3 Cards, +1 Action. Discard 3 cards."
+    text: "+3 Cards, +1 Play. Discard 3 cards."
   },
   lookout: {
     id: "lookout",
-    name: "Lookout",
+    name: "Full Court Press",
     type: "action",
     cost: 3,
     effect: { actions: 1, special: "lookout" },
-    text: "+1 Action. Look at the top 3 cards of your deck. Trash one, discard one, and put the rest back."
+    text: "+1 Play. Look at the top 3 cards of your deck. Trash one, discard one, and put the rest back."
   },
   sentry: {
     id: "sentry",
-    name: "Sentry",
+    name: "Bang",
     type: "action",
     cost: 5,
     effect: { cards: 1, actions: 1, special: "sentry" },
-    text: "+1 Card, +1 Action. Look at the top 2 cards of your deck. Choose for each: trash, discard, or keep."
+    text: "+1 Card, +1 Play. Look at the top 2 cards of your deck. Choose for each: trash, discard, or keep."
   },
   nobles: {
     id: "nobles",
-    name: "Nobles",
+    name: "Onions",
     type: "action",
     cost: 6,
     effect: { special: "nobles" },
-    text: "Choose one: +3 Cards; or +2 Actions."
+    text: "Choose one: +3 Cards; or +2 Plays."
   }
 };
 
@@ -692,44 +692,44 @@ const helperDefs = {
     id: "tipoffScript",
     name: "Tipoff Script",
     cost: 6,
-    text: "Draw +1 card on turn 1 of every round."
+    text: "Draw +1 card on possession 1 of every matchup."
   },
   practiceRhythm: {
     id: "practiceRhythm",
     name: "Practice Rhythm",
     cost: 5,
-    text: "Every 5th turn starts with +1 Coin."
+    text: "Every 5th possession starts with +1 Momentum."
   },
   overtimeClinic: {
     id: "overtimeClinic",
     name: "Overtime Clinic",
     cost: 9,
-    text: "Each round gets +2 extra turns."
+    text: "Each matchup gets +2 extra possessions."
   },
   scoutNotes: {
     id: "scoutNotes",
     name: "Scout Notes",
     cost: 7,
-    text: "Your first buy each round costs 1 less."
+    text: "Your first add each matchup costs 1 less."
   },
   supplyRunner: {
     id: "supplyRunner",
     name: "Supply Runner",
     cost: 8,
-    text: "Start each round with a Silver in your discard pile."
+    text: "Start each matchup with a Chemistry in your discard pile."
   },
   comebackTape: {
     id: "comebackTape",
     name: "Comeback Tape",
     cost: 14,
-    text: "Prevent one run-ending loss and replay that round. Consumed on use.",
+    text: "Prevent one season-ending loss and replay that matchup. Consumed on use.",
     oneShot: true
   },
   extraSession: {
     id: "extraSession",
     name: "Extra Session",
     cost: 11,
-    text: "The first round after you buy this gets +5 turns. Consumed on use.",
+    text: "The first matchup after you buy this gets +5 possessions. Consumed on use.",
     oneShot: true
   }
 };
@@ -737,25 +737,25 @@ const helperDefs = {
 const rescueHelperDefs = {
   restartRound: {
     id: "restartRound",
-    name: "Restart This Round",
+    name: "Replay This Matchup",
     cost: { vp: 6 },
-    text: "Reset the current round to turn 1. Paid with banked VP.",
+    text: "Reset the current matchup to possession 1. Paid with banked points.",
     effect: "restartRound"
   },
   addTurn: {
     id: "addTurn",
-    name: "Add 1 Turn",
+    name: "Add 1 Possession",
     cost: { turns: 1 },
-    text: "Gain 1 extra turn immediately. Repeatable.",
+    text: "Gain 1 extra possession immediately. Repeatable.",
     effect: "addTurns",
     turnsAdded: 1,
     repeatable: true
   },
   addFiveTurns: {
     id: "addFiveTurns",
-    name: "Add 5 Turns",
+    name: "Add 5 Possessions",
     cost: { turns: 4 },
-    text: "Gain 5 extra turns immediately for 4 banked turns.",
+    text: "Gain 5 extra possessions immediately for 4 banked possessions.",
     effect: "addTurns",
     turnsAdded: 5
   }
@@ -1017,15 +1017,15 @@ function applyCardEffect(state, card, helpers) {
         }
       },
       nextState.hand.some((id) => id === "copper")
-        ? "Moneylender: trash a Copper from your hand for +3 Coins, or skip."
-        : "Moneylender: no Copper in hand to trash."
+        ? "Flagrant: trash a Hustle from your hand for +3 Momentum, or skip."
+        : "Flagrant: no Hustle in hand to trash."
     );
   }
 
   if (effect.special === "mine") {
     const hasTreasure = nextState.hand.some((id) => cardDefs[id].type === "treasure");
     if (!hasTreasure) {
-      return addLog(nextState, "Mine found no Treasure to upgrade.");
+      return addLog(nextState, "Fadeaway found no resource to upgrade.");
     }
 
     return addLog(
@@ -1037,7 +1037,7 @@ function applyCardEffect(state, card, helpers) {
           selectedIndices: []
         }
       },
-      "Mine: choose a Treasure from your hand to trash, then gain a Treasure costing up to 3 more to your hand."
+      "Fadeaway: choose a Resource card from your hand to trash, then gain a Resource card costing up to 3 more to your hand."
     );
   }
 
@@ -1086,7 +1086,7 @@ function applyCardEffect(state, card, helpers) {
         sourceCardId: card.id,
         options: [
           { id: "cards", label: "+2 Cards" },
-          { id: "coins", label: "+2 Coins" },
+          { id: "coins", label: "+2 Momentum" },
           { id: "trash", label: "Trash 2" }
         ]
       }
@@ -1102,9 +1102,9 @@ function applyCardEffect(state, card, helpers) {
         chosen: [],
         options: [
           { id: "cards", label: "+1 Card" },
-          { id: "actions", label: "+1 Action" },
-          { id: "buys", label: "+1 Buy" },
-          { id: "coins", label: "+1 Coin" }
+          { id: "actions", label: "+1 Play" },
+          { id: "buys", label: "+1 Add" },
+          { id: "coins", label: "+1 Momentum" }
         ]
       }
     };
@@ -1118,7 +1118,7 @@ function applyCardEffect(state, card, helpers) {
         sourceCardId: card.id,
         options: [
           { id: "cards", label: "+3 Cards" },
-          { id: "actions", label: "+2 Actions" }
+          { id: "actions", label: "+2 Plays" }
         ]
       }
     };
@@ -1216,7 +1216,7 @@ const TOURNAMENT_ROUNDS = Math.min(15, authoredRoundDefs.length);
 const FIXED_WARMUP_NAME = "Wallberry Warmups";
 const FINAL_BOSS_NAME = "Silver Creek Lockdowns";
 const ROTATING_BOSS_NAMES = ["Goldmarsh Silverscreens", "Summerset Superteam", "Crown City Executives", "Easton Rebrands"];
-const RANDOM_ROUND_SLOTS = new Set([2, 10, 14]);
+const RANDOM_ROUND_SLOTS = new Set([3, 10, 14]);
 const BOSS_ROUND_SLOTS = [6, 12];
 
 function roundIndexByName(name) {
@@ -1230,7 +1230,7 @@ function buildRandomKingdom(seed, round) {
 function buildRandomRoundConfig(seed, round) {
   const { maxTurns, target } = deriveWinConditions(round);
   return {
-    name: `Wildcard Round ${round}`,
+    name: `Wildcard Matchup ${round}`,
     text: "A fully random kingdom with no authored matchup script.",
     target,
     maxTurns,
@@ -1738,7 +1738,7 @@ function createRoundState(baseState, round, logMessage) {
   state.deckSources = startingDeckPairs.map((entry) => entry.source);
 
   state = drawMany(state, 5 + openingDraw);
-  return addLog(state, logMessage || `Round ${round} started. Reach ${target} VP within ${maxTurns} turns.`);
+  return addLog(state, logMessage || `Game ${round} tipped off. Reach ${target} PTS within ${maxTurns} possessions.`);
 }
 
 function createBaseState(seedInput = "") {
@@ -1788,7 +1788,7 @@ function createBaseState(seedInput = "") {
 
 function createInitialState(seedInput = "") {
   const baseState = createBaseState(seedInput);
-  return createRoundState(baseState, 1, "Tournament run started.");
+  return createRoundState(baseState, 1, "Season tipped off.");
 }
 
 function applyTurnStartEffects(state) {
@@ -1799,7 +1799,7 @@ function applyTurnStartEffects(state) {
         ...nextState,
         coins: nextState.coins + 1
       },
-      "Practice Rhythm added +1 Coin on the 5th hand cadence."
+      "Practice Rhythm added +1 Momentum on the 5th-possession cadence."
     );
   }
   return nextState;
@@ -1847,7 +1847,7 @@ function endRunLoss(state) {
       runResult: "loss",
       lossShop: null
     },
-    `Tournament run ended on round ${state.round}.`
+    `Season ended in game ${state.round}.`
   );
 }
 
@@ -1855,9 +1855,9 @@ function handleRoundLoss(state) {
   if (hasActiveHelper(state, "comebackTape")) {
     const restarted = consumeHelper(state, "comebackTape");
     return createRoundState(
-      addLog(restarted, "Comeback Tape prevented elimination. Replay the round."),
+      addLog(restarted, "Comeback Tape prevented elimination. Replay the matchup."),
       restarted.round,
-      `Round ${restarted.round} replayed after a saved loss.`
+      `Game ${restarted.round} replayed after a saved loss.`
     );
   }
 
@@ -1871,7 +1871,7 @@ function handleRoundLoss(state) {
           canContinue: false
         }
       },
-      "Out of turns before reaching the VP goal. Spend banked assets to stay alive, or end the run."
+      "Out of possessions before reaching the point target. Spend banked assets to stay alive, or end the season."
     );
   }
 
@@ -1903,7 +1903,7 @@ function applyRoundWinState(nextState, previousState = null) {
         gameOver: true,
         runResult: "champion"
       },
-      `Championship secured with ${scoreGame(updatedState)} VP.`
+      `Championship secured with ${scoreGame(updatedState)} points.`
     );
   }
 
@@ -1922,7 +1922,7 @@ function applyRoundWinState(nextState, previousState = null) {
     ? rewardState
     : addLog(
         rewardState,
-        `Round ${updatedState.round} won with ${scoreGame(updatedState)} VP. Banked ${bankGainTurns} turn${bankGainTurns === 1 ? "" : "s"} and ${bankGainVp} VP.`
+        `Game ${updatedState.round} won with ${scoreGame(updatedState)} points. Banked ${bankGainTurns} possession${bankGainTurns === 1 ? "" : "s"} and ${bankGainVp} points.`
       );
 }
 
@@ -1975,9 +1975,9 @@ function selectedIndicesForPending(pending) {
 function pendingChoiceLabel(optionId) {
   return {
     cards: "+1 Card",
-    actions: "+1 Action",
-    buys: "+1 Buy",
-    coins: "+1 Coin"
+    actions: "+1 Play",
+    buys: "+1 Add",
+    coins: "+1 Momentum"
   }[optionId] || optionId;
 }
 
@@ -2258,7 +2258,7 @@ function finishPendingSelection(state) {
     if (!selectedCount) {
       return addLog(
         { ...state, pending: null },
-        state.pending.noCopper ? "Moneylender had no Copper to trash." : "Moneylender skipped."
+        state.pending.noCopper ? "Flagrant had no Hustle to trash." : "Flagrant skipped."
       );
     }
     const { nextHand, nextHandSources, selectedCardIds, selectedSources } = removeSelectedHandCards(state, selectedIndices);
@@ -2273,7 +2273,7 @@ function finishPendingSelection(state) {
         coins: state.coins + 3,
         pending: null
       },
-      "Moneylender trashed Copper for +3 Coins."
+      "Flagrant trashed Hustle for +3 Momentum."
     );
   }
 
@@ -2293,7 +2293,7 @@ function finishPendingSelection(state) {
       (cardId) => canGain(nextState, cardId, maxCost) && matchesGainRestriction(cardId, { type: "type", value: "treasure" })
     );
     if (!hasTarget) {
-      return addLog({ ...nextState, pending: null }, "Mine found no Treasure gain target.");
+      return addLog({ ...nextState, pending: null }, "Fadeaway found no resource gain target.");
     }
     return addLog(
       {
@@ -2306,7 +2306,7 @@ function finishPendingSelection(state) {
           gainRestriction: { type: "type", value: "treasure" }
         }
       },
-      `Trashed ${cardDefs[trashedId].name}. Gain a Treasure costing up to ${maxCost} to your hand for Mine.`
+      `Trashed ${cardDefs[trashedId].name}. Gain a Resource card costing up to ${maxCost} to your hand for Fadeaway.`
     );
   }
 
@@ -2755,7 +2755,7 @@ function pendingPrompt(state) {
   }
   if (state.pending.type === "gainChoice") {
     const destination = state.pending.targetZone === "deck" ? "to top of deck" : state.pending.targetZone === "hand" ? "to hand" : "to discard";
-    return `${sourceName}: gain a supply card costing up to ${state.pending.maxCost} ${destination}.`;
+    return `${sourceName}: add a board card costing up to ${state.pending.maxCost} ${destination}.`;
   }
   if (state.pending.type === "trashAny") {
     return `${sourceName}: select up to ${state.pending.remaining} cards in your hand to trash, then confirm or done.`;
@@ -2765,11 +2765,11 @@ function pendingPrompt(state) {
   }
   if (state.pending.type === "moneylender") {
     return state.pending.noCopper
-      ? `${sourceName}: no Copper is in your hand, so there is nothing to trash. Skip to continue.`
-      : `${sourceName}: select a Copper to trash for +3 Coins, then confirm or skip.`;
+      ? `${sourceName}: no Hustle is in your hand, so there is nothing to trash. Skip to continue.`
+      : `${sourceName}: select a Hustle card to trash for +3 Momentum, then confirm or skip.`;
   }
   if (state.pending.type === "mineTrash") {
-    return `${sourceName}: select a Treasure in your hand to trash, then confirm to gain a Treasure to hand.`;
+    return `${sourceName}: select a Resource card in your hand to trash, then confirm to gain a Resource card to hand.`;
   }
   if (state.pending.type === "topdeckFromHand") {
     return `${sourceName}: select a card in your hand to put on top of your deck, then confirm.`;
@@ -2812,39 +2812,39 @@ function playerMessage(state) {
   if (state.reward) {
     const stashable = eligibleStashIndices(state).length;
     return stashable
-      ? "Round won. Choose a stash card from your final hand or buy one helper."
-      : "Round won. No stashable card is available, so buy one helper if you can afford it.";
+      ? "Game won. Choose a stash card from your final hand or buy one helper."
+      : "Game won. No stashable card is available, so buy one helper if you can afford it.";
   }
   if (state.lossShop) {
-    return "You ran out of turns. Spend banked assets to stay alive, or end the run.";
+    return "You ran out of possessions. Spend banked assets to stay alive, or end the season.";
   }
   if (state.roundPreview) {
-    return "Review the scouting report, then begin when ready.";
+    return "Review the scouting report, then tip off when ready.";
   }
   if (state.pending) {
     return pendingPrompt(state);
   }
   if (state.gameOver) {
-    return state.runResult === "champion" ? "Tournament complete. Start a new run when ready." : "Run over. Start a new run when ready.";
+    return state.runResult === "champion" ? "Championship complete. Start a new season when ready." : "Season over. Start a new season when ready.";
   }
   if (state.phase === "action") {
     const hasActionInHand = state.hand.some((id) => cardDefs[id].type === "action");
     if (state.actions <= 0) {
-      return "You have no Actions left. Advance to Buy phase.";
+      return "You have no Plays left. Advance to Adjustments.";
     }
     if (!hasActionInHand) {
-      return "You have no Action cards to play. Advance to Buy phase.";
+      return "You have no Play cards available. Advance to Adjustments.";
     }
-    return "Play an Action card, or advance to Buy phase.";
+    return "Play a card, or advance to Adjustments.";
   }
   if (state.buys <= 0) {
-    return "You have used all your Buys. Proceed to next turn.";
+    return "You have used all your Adds. Proceed to the next possession.";
   }
   const canAffordAny = marketIds(state).some((id) => (state.supply[id] || 0) > 0 && currentCardCost(state, id) <= state.coins);
   if (!canAffordAny) {
-    return "You cannot afford any Supply cards. Proceed to next turn.";
+    return "Nothing on the board is in range right now. Proceed to the next possession.";
   }
-  return "Buy a card from Supply or advance to next turn.";
+  return "Add a card from the board or advance to the next possession.";
 }
 
 function canBuy(state, cardId) {
@@ -2872,7 +2872,7 @@ function beginNextRound(state) {
       log: state.log
     },
     state.round + 1,
-    `Round ${state.round + 1} started. Reach ${roundConfigForState(state, state.round + 1).target} VP within ${roundConfigForState(state, state.round + 1).maxTurns} turns.`
+    `Game ${state.round + 1} tipped off. Reach ${roundConfigForState(state, state.round + 1).target} PTS within ${roundConfigForState(state, state.round + 1).maxTurns} possessions.`
   );
 }
 
@@ -2918,7 +2918,7 @@ function buyHelperReward(state, helperId) {
       ],
       reward: null
     },
-    `Bought helper ${helper.name} for ${helper.cost} banked turn${helper.cost === 1 ? "" : "s"}.`
+    `Bought helper ${helper.name} for ${helper.cost} banked possession${helper.cost === 1 ? "" : "s"}.`
   );
   return beginNextRound(nextState);
 }
@@ -2942,7 +2942,7 @@ function continueAfterRescue(state) {
     helperState: helperRoundState(state)
   };
 
-  return applyTurnStartEffects(drawMany(addLog(reset, "Overtime begins."), 5));
+  return applyTurnStartEffects(drawMany(addLog(reset, "Overtime possession begins."), 5));
 }
 
 function buyRescueHelper(state, helperId) {
@@ -2963,7 +2963,7 @@ function buyRescueHelper(state, helperId) {
     return createRoundState(
       spentState,
       spentState.round,
-      `${helper.name} restarted round ${spentState.round}.`
+      `${helper.name} restarted game ${spentState.round}.`
     );
   }
 
@@ -2972,7 +2972,7 @@ function buyRescueHelper(state, helperId) {
       ...spentState,
       maxTurns: spentState.maxTurns + helper.turnsAdded
     };
-    const extraTurnLabel = helper.turnsAdded === 1 ? "1 extra turn" : `${helper.turnsAdded} extra turns`;
+    const extraTurnLabel = helper.turnsAdded === 1 ? "1 extra possession" : `${helper.turnsAdded} extra possessions`;
     return addLog(
       {
         ...updatedState,
@@ -2981,7 +2981,7 @@ function buyRescueHelper(state, helperId) {
           canContinue: updatedState.maxTurns > updatedState.turn
         }
       },
-      `${helper.name} added ${extraTurnLabel}. Turn budget is now ${updatedState.turn}/${updatedState.maxTurns}.`
+      `${helper.name} added ${extraTurnLabel}. Possession budget is now ${updatedState.turn}/${updatedState.maxTurns}.`
     );
   }
 
@@ -3042,7 +3042,7 @@ function reduceGame(state, action) {
         break;
       }
       if (state.phase === "action") {
-        nextState = addLog(autoPlayTreasures({ ...state, phase: "buy" }), "Entered buy phase. Treasures auto-played.");
+        nextState = addLog(autoPlayTreasures({ ...state, phase: "buy" }), "Entered adjustments. Resource cards auto-played.");
         break;
       }
       nextState = startNextTurn(state);
@@ -3117,6 +3117,7 @@ const els = {
   continueGameBtn: document.getElementById("continueGameBtn"),
   continueGameNote: document.getElementById("continueGameNote"),
   startGameBtn: document.getElementById("startGameBtn"),
+  qaQuickLinks: document.getElementById("qaQuickLinks"),
   seedInput: document.getElementById("seedInput"),
   activeSeed: document.getElementById("activeSeed"),
   headerTitle: document.getElementById("headerTitle"),
@@ -3136,15 +3137,40 @@ const els = {
 };
 
 const SAVE_KEY = "dominion-qa-prototype-save-v1";
-const HAND_DEAL_DURATION_MS = 340;
-const HAND_DEAL_STAGGER_MS = 52;
-const HAND_DEAL_SETTLE_MS = 120;
+const LEADERBOARD_KEY = "dominion-qa-prototype-leaderboard-v1";
+const HAND_DEAL_DURATION_MS = 760;
+const HAND_DEAL_STAGGER_MS = 110;
+const HAND_DEAL_SETTLE_MS = 220;
+const ROUND_SETUP_DURATION_MS = 1150;
 
 let state = createInitialState("");
 let lastFocused = null;
 let previousRenderSnapshot = null;
 let handDealTimeout = null;
 let isHandDealing = false;
+let isRoundSetupLoading = false;
+let roundSetupTimeout = null;
+let currentChampionEntryId = null;
+let selectedRescueHelperId = null;
+
+const QA_SCENARIOS = {
+  roundWin: {
+    label: "End of game win",
+    description: "Postgame modal after winning a non-boss matchup."
+  },
+  roundLoss: {
+    label: "End of round loss",
+    description: "Run-over modal after failing a round."
+  },
+  finalBossWin: {
+    label: "Championship + leaderboard",
+    description: "Championship modal with initials entry and leaderboard."
+  },
+  spendBank: {
+    label: "Spend your bank screen (after loss)",
+    description: "Loss rescue modal where banked assets can be spent."
+  }
+};
 
 function loadSavedRun() {
   try {
@@ -3194,16 +3220,140 @@ function saveCurrentRun() {
   }
 }
 
+function loadLeaderboardEntries() {
+  try {
+    const raw = globalThis.localStorage?.getItem(LEADERBOARD_KEY);
+    if (!raw) {
+      return [];
+    }
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+    return parsed.filter(
+      (entry) =>
+        entry &&
+        typeof entry.id === "string" &&
+        typeof entry.initials === "string" &&
+        typeof entry.opponent === "string" &&
+        typeof entry.wonAt === "number" &&
+        typeof entry.bankedTurns === "number" &&
+        typeof entry.bankedVp === "number"
+    );
+  } catch {
+    return [];
+  }
+}
+
+function saveLeaderboardEntries(entries) {
+  try {
+    globalThis.localStorage?.setItem(LEADERBOARD_KEY, JSON.stringify(entries));
+  } catch {
+  }
+}
+
+function sanitizeInitials(value) {
+  return String(value || "")
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, "")
+    .slice(0, 3);
+}
+
+function leaderboardAssetScore(entry) {
+  return (entry?.bankedTurns || 0) + (entry?.bankedVp || 0);
+}
+
+function sortLeaderboardEntries(entries) {
+  return [...entries].sort((left, right) => {
+    const assetDiff = leaderboardAssetScore(right) - leaderboardAssetScore(left);
+    if (assetDiff !== 0) {
+      return assetDiff;
+    }
+    return right.wonAt - left.wonAt;
+  });
+}
+
+function formatLeaderboardTimestamp(value) {
+  try {
+    return new Intl.DateTimeFormat(undefined, {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    }).format(new Date(value));
+  } catch {
+    return new Date(value).toLocaleString();
+  }
+}
+
+function championLeaderboardMarkup(entries) {
+  if (!entries.length) {
+    return '<p class="leaderboard-empty">No championship runs recorded yet.</p>';
+  }
+  return `
+    <ol class="leaderboard-list" aria-label="Championship leaderboard">
+      ${entries
+        .map(
+          (entry, index) => `
+            <li class="leaderboard-row">
+              <div class="leaderboard-rank">${index + 1}</div>
+              <div class="leaderboard-main">
+                <div class="leaderboard-topline">
+                  <strong>${escapeHtml(entry.initials)}</strong>
+                  <span>${escapeHtml(entry.opponent)}</span>
+                </div>
+                <div class="leaderboard-meta">
+                  <span>${escapeHtml(formatLeaderboardTimestamp(entry.wonAt))}</span>
+                  <span>${entry.bankedTurns} POSS / ${entry.bankedVp} PTS</span>
+                  <span>Assets ${leaderboardAssetScore(entry)}</span>
+                </div>
+              </div>
+            </li>
+          `
+        )
+        .join("")}
+    </ol>
+  `;
+}
+
+function saveChampionLeaderboardEntry(initials) {
+  if (!currentChampionEntryId) {
+    currentChampionEntryId = `champ-${Date.now()}`;
+  }
+  const cleanedInitials = sanitizeInitials(initials);
+  if (cleanedInitials.length !== 3) {
+    return { ok: false, message: "Enter 3 initials." };
+  }
+  const existing = loadLeaderboardEntries();
+  if (existing.some((entry) => entry.id === currentChampionEntryId)) {
+    return { ok: false, message: "This championship is already on the board." };
+  }
+  const nextEntries = sortLeaderboardEntries([
+    ...existing,
+    {
+      id: currentChampionEntryId,
+      initials: cleanedInitials,
+      wonAt: Date.now(),
+      opponent: state.opponent?.name || "Final matchup",
+      bankedTurns: state.bankedTurns,
+      bankedVp: bankedVpTotal()
+    }
+  ]);
+  saveLeaderboardEntries(nextEntries);
+  return { ok: true, message: "Championship recorded." };
+}
+
 function continueNoteText(savedState) {
   const opponentName = savedState.opponent?.name || savedState.roundPreview?.opponent?.name || "Saved matchup";
   const runStatus = savedState.gameOver
     ? savedState.runResult === "champion"
-      ? "Tournament complete"
-      : "Run ended"
+      ? "Championship complete"
+      : "Season ended"
     : savedState.roundPreview
       ? "Ready to tip off"
-      : "Mid-round";
-  return `${opponentName} • Round ${savedState.round}/${savedState.totalRounds} • Seed ${savedState.seed} • ${runStatus}`;
+      : "Mid-game";
+  return `${opponentName} • Game ${savedState.round}/${savedState.totalRounds} • Seed ${savedState.seed} • ${runStatus}`;
 }
 
 function refreshWelcomeActions() {
@@ -3215,6 +3365,167 @@ function refreshWelcomeActions() {
   els.continueGameNote.textContent = hasSavedRun ? continueNoteText(savedState) : "";
 }
 
+function qaScenarioUrl(scenarioId) {
+  const url = new URL(globalThis.location.href);
+  url.searchParams.set("qa", scenarioId);
+  return url.toString();
+}
+
+function clearQaScenarioParam() {
+  try {
+    const url = new URL(globalThis.location.href);
+    url.searchParams.delete("qa");
+    globalThis.history?.replaceState(null, "", url.toString());
+  } catch {
+  }
+}
+
+function loadQaScenario(scenarioId) {
+  const qaState = buildQaScenarioState(scenarioId);
+  if (!qaState) {
+    return false;
+  }
+  state = qaState;
+  saveCurrentRun();
+  showWelcome(false);
+  render();
+  return true;
+}
+
+function renderQaQuickLinks() {
+  if (!els.qaQuickLinks) {
+    return;
+  }
+  const links = Object.entries(QA_SCENARIOS)
+    .map(
+      ([scenarioId, scenario]) => `
+        <li>
+          <button type="button" class="qa-link-btn" data-qa-scenario="${escapeHtml(scenarioId)}">${escapeHtml(scenario.label)}</button>
+          <span>${escapeHtml(scenario.description)}</span>
+        </li>
+      `
+    )
+    .join("");
+  els.qaQuickLinks.innerHTML = `
+    <h2>QA Quick Links</h2>
+    <ul>${links}</ul>
+  `;
+  els.qaQuickLinks.querySelectorAll("[data-qa-scenario]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const scenarioId = button.dataset.qaScenario;
+      if (!scenarioId) {
+        return;
+      }
+      try {
+        globalThis.history?.replaceState(null, "", qaScenarioUrl(scenarioId));
+      } catch {
+      }
+      loadQaScenario(scenarioId);
+    });
+  });
+  els.qaQuickLinks.hidden = false;
+}
+
+function seededQaState(seed, patch) {
+  const baseState = createInitialState(seed);
+  return {
+    ...baseState,
+    roundPreview: null,
+    pending: null,
+    ...patch
+  };
+}
+
+function buildQaScenarioState(scenarioId) {
+  if (scenarioId === "roundWin") {
+    return seededQaState("qa-round-win", {
+      round: 6,
+      opponent: {
+        name: "Summerset Superteam",
+        text: "QA shortcut state for reward flow."
+      },
+      hand: ["gold", "market", "festival", "silver", "vassal"],
+      handSources: ["starter", "starter", "starter", "starter", "starter"],
+      turn: 16,
+      maxTurns: 22,
+      target: 33,
+      bankedTurns: 9,
+      bankedVp: 5,
+      reward: {
+        helperShop: ["benchSpark", "practiceRhythm", "scoutNotes"],
+        bankGain: {
+          turns: 6,
+          vp: 4
+        }
+      }
+    });
+  }
+
+  if (scenarioId === "roundLoss") {
+    return seededQaState("qa-round-loss", {
+      round: 7,
+      opponent: {
+        name: "Easton Rebrands",
+        text: "QA shortcut state for loss flow."
+      },
+      turn: 20,
+      maxTurns: 20,
+      target: 40,
+      hand: [],
+      handSources: [],
+      gameOver: true,
+      runResult: "loss"
+    });
+  }
+
+  if (scenarioId === "finalBossWin") {
+    return seededQaState("qa-final-boss-win", {
+      round: 15,
+      totalRounds: 15,
+      opponent: {
+        name: "Crown City Executives",
+        text: "QA shortcut state for championship flow."
+      },
+      turn: 18,
+      maxTurns: 21,
+      target: 46,
+      bankedTurns: 7,
+      bankedVp: 9,
+      gameOver: true,
+      runResult: "champion"
+    });
+  }
+
+  if (scenarioId === "spendBank") {
+    return seededQaState("qa-spend-bank", {
+      round: 9,
+      opponent: {
+        name: "Silver Creek Lockdowns",
+        text: "QA shortcut state for rescue shop flow."
+      },
+      turn: 21,
+      maxTurns: 21,
+      target: 43,
+      bankedTurns: 6,
+      bankedVp: 8,
+      lossShop: {
+        helperShop: ["addTurn", "addFiveTurns", "restartRound"],
+        canContinue: false
+      }
+    });
+  }
+
+  return null;
+}
+
+function maybeLoadQaScenario() {
+  const scenarioId = new URLSearchParams(globalThis.location.search).get("qa");
+  if (!scenarioId) {
+    return false;
+  }
+  return loadQaScenario(scenarioId);
+}
+
 function tournamentTimelineMarkup(currentRound, totalRounds, mode = "preview", footerText = "") {
   const checkpoints = [1, 5, 10, 15, 20, 25, totalRounds];
   const uniqueCheckpoints = [...new Set(checkpoints)].filter((round) => round >= 1 && round <= totalRounds);
@@ -3223,8 +3534,8 @@ function tournamentTimelineMarkup(currentRound, totalRounds, mode = "preview", f
   return `
     <section class="timeline-panel ${mode === "reward" ? "timeline-panel-compact" : ""}">
       <div class="timeline-copy">
-        <strong>Tourney progress</strong>
-        <span>Round ${currentRound} of ${totalRounds}</span>
+        <strong>Bracket progress</strong>
+        <span>Game ${currentRound} of ${totalRounds}</span>
       </div>
       <div class="timeline-track">
         <div class="timeline-fill" style="width: ${Math.max(0, Math.min(100, progressPercent))}%;"></div>
@@ -3269,8 +3580,44 @@ function showGlossary(show) {
   }
 }
 
+function cancelRoundSetupLoading() {
+  if (roundSetupTimeout) {
+    globalThis.clearTimeout(roundSetupTimeout);
+    roundSetupTimeout = null;
+  }
+  isRoundSetupLoading = false;
+}
+
+function startRoundSetupLoading() {
+  cancelRoundSetupLoading();
+  isRoundSetupLoading = true;
+  roundSetupTimeout = globalThis.setTimeout(() => {
+    isRoundSetupLoading = false;
+    roundSetupTimeout = null;
+    render();
+    if (!state.roundPreview && !state.reward && !state.lossShop && !state.gameOver && state.hand.length) {
+      startHandDealAnimation(state.hand.length);
+    }
+  }, ROUND_SETUP_DURATION_MS);
+}
+
+function syncUiStateAfterTransition(previousState, action, nextState) {
+  if (!nextState.lossShop) {
+    selectedRescueHelperId = null;
+  }
+  if (nextState.roundPreview || nextState.reward || nextState.lossShop || nextState.gameOver) {
+    cancelRoundSetupLoading();
+  }
+  if (previousState.roundPreview && !nextState.roundPreview && action.type === "DISMISS_ROUND_PREVIEW") {
+    startRoundSetupLoading();
+  }
+}
+
 function dispatch(action) {
-  state = reduceGame(state, action);
+  const previousState = state;
+  const nextState = reduceGame(state, action);
+  syncUiStateAfterTransition(previousState, action, nextState);
+  state = nextState;
   saveCurrentRun();
   render();
 }
@@ -3301,9 +3648,9 @@ function escapeHtml(value) {
 
 function typeLabel(type) {
   return {
-    action: "Action",
-    treasure: "Treasure",
-    victory: "Victory"
+    action: "Play",
+    treasure: "Resource",
+    victory: "Scoring"
   }[type] || "Card";
 }
 
@@ -3356,7 +3703,7 @@ function roundConfigAt(roundNumber) {
   }
   if (entry?.type === "random") {
     return {
-      name: `Wildcard Round ${roundNumber}`
+      name: `Wildcard Matchup ${roundNumber}`
     };
   }
   return null;
@@ -3382,7 +3729,7 @@ function roundRevealBadgeLabel(roundNumber) {
   if (ROUND_BOSS_NAMES.has(roundConfig?.name)) {
     return "Boss";
   }
-  return `R${roundNumber}`;
+  return `G${roundNumber}`;
 }
 
 function mascotBadgeMarkup(roundNumber, visualState) {
@@ -3392,7 +3739,7 @@ function mascotBadgeMarkup(roundNumber, visualState) {
     return `<img class="round-mascot-image round-mascot-image-outline" src="${ROUND_REVEAL_OUTLINE}" alt="Current round plush outline">`;
   }
   if (visualState === "complete") {
-    return `<img class="round-mascot-image round-mascot-image-earned" src="${art?.plush || DEFAULT_ROUND_REVEAL_PLUSH}" alt="${escapeHtml(roundConfig?.name || `Round ${roundNumber}`)} plush mascot">`;
+    return `<img class="round-mascot-image round-mascot-image-earned" src="${art?.plush || DEFAULT_ROUND_REVEAL_PLUSH}" alt="${escapeHtml(roundConfig?.name || `Game ${roundNumber}`)} plush mascot">`;
   }
   if (visualState === "failed") {
     return `<img class="round-mascot-image round-mascot-image-outline" src="${ROUND_REVEAL_OUTLINE}" alt="Failed round plush outline">`;
@@ -3411,7 +3758,7 @@ function teamLogoBadgeMarkup(name, { shellClass = "team-logo-shell", imageClass 
 
 function highlightCardText(text) {
   return escapeHtml(text)
-    .replace(/(\+\d+\s(?:Cards?|Actions?|Buys?|Coins?|Coin))/g, '<strong class="card-callout">$1</strong>')
+    .replace(/(\+\d+\s(?:Cards?|Plays?|Adds?|Momentum|Points?))/g, '<strong class="card-callout">$1</strong>')
     .replace(/\.\s+/g, '. <span class="card-break"></span>');
 }
 
@@ -3452,20 +3799,103 @@ function bankedVpTotal() {
 function rescueCostLabel(cost = {}) {
   const pieces = [];
   if (cost.turns) {
-    pieces.push(`${cost.turns} turn${cost.turns === 1 ? "" : "s"}`);
+    pieces.push(`${cost.turns} possession${cost.turns === 1 ? "" : "s"}`);
   }
   if (cost.vp) {
-    pieces.push(`${cost.vp} VP`);
+    pieces.push(`${cost.vp} PTS`);
   }
   return pieces.join(" + ") || "Free";
+}
+
+function clampPercent(value) {
+  if (!Number.isFinite(value)) {
+    return 0;
+  }
+  return Math.max(0, Math.min(100, value));
+}
+
+function resetOutcomePresentation() {
+  delete els.outcomeModal.dataset.state;
+  els.outcomeContent.className = "outcome-card";
+}
+
+function setOutcomePresentation(modalState, cardClasses) {
+  els.outcomeModal.hidden = false;
+  els.outcomeModal.dataset.state = modalState;
+  els.outcomeContent.className = `outcome-card ${cardClasses}`;
+}
+
+function outcomeHeroMarkup({ badge, eyebrow, title, detail = "", summary }) {
+  return `
+    <header class="game-modal-hero">
+      <div class="game-modal-hero-top">
+        <span class="game-modal-badge" aria-hidden="true">${escapeHtml(badge)}</span>
+        <span class="game-modal-eyebrow">${escapeHtml(eyebrow)}</span>
+      </div>
+      <h2 id="outcomeTitle" class="game-modal-title">${escapeHtml(title)}</h2>
+      ${detail ? `<p class="game-modal-detail">${escapeHtml(detail)}</p>` : ""}
+      <p class="game-modal-summary">${escapeHtml(summary)}</p>
+    </header>
+  `;
+}
+
+function outcomeSectionHeadMarkup(kicker, title, copy = "") {
+  return `
+    <div class="game-modal-section-head">
+      <span class="game-modal-section-kicker">${escapeHtml(kicker)}</span>
+      <h3>${escapeHtml(title)}</h3>
+      ${copy ? `<p>${escapeHtml(copy)}</p>` : ""}
+    </div>
+  `;
+}
+
+function outcomeMeterMarkup(label, value, fillPercent, detail = "", tone = "neutral") {
+  return `
+    <article class="game-modal-meter" data-tone="${escapeHtml(tone)}">
+      <div class="game-modal-meter-head">
+        <span class="game-modal-meter-label">${escapeHtml(label)}</span>
+        <strong class="game-modal-meter-value">${escapeHtml(value)}</strong>
+      </div>
+      <div class="game-modal-meter-track" aria-hidden="true">
+        <span class="game-modal-meter-fill" style="width: ${clampPercent(fillPercent)}%;"></span>
+      </div>
+      ${detail ? `<p class="game-modal-meter-detail">${escapeHtml(detail)}</p>` : ""}
+    </article>
+  `;
+}
+
+function outcomeStatMarkup(label, value, detail = "", tone = "neutral") {
+  return `
+    <article class="game-modal-stat" data-tone="${escapeHtml(tone)}">
+      <span class="game-modal-stat-label">${escapeHtml(label)}</span>
+      <strong class="game-modal-stat-value">${escapeHtml(value)}</strong>
+      ${detail ? `<p class="game-modal-stat-detail">${escapeHtml(detail)}</p>` : ""}
+    </article>
+  `;
+}
+
+function rescueHelperTone(helperId) {
+  return {
+    addTurn: "clutch",
+    addFiveTurns: "surge",
+    restartRound: "reset"
+  }[helperId] || "neutral";
+}
+
+function rescueHelperTagline(helperId) {
+  return {
+    addTurn: "Steal one more possession",
+    addFiveTurns: "Buy breathing room",
+    restartRound: "Replay the matchup"
+  }[helperId] || "Emergency option";
 }
 
 function choiceLabel(optionId) {
   return {
     cards: "+1 Card",
-    actions: "+1 Action",
-    buys: "+1 Buy",
-    coins: "+1 Coin"
+    actions: "+1 Play",
+    buys: "+1 Add",
+    coins: "+1 Momentum"
   }[optionId] || optionId;
 }
 
@@ -3517,10 +3947,10 @@ function handSelectionMeta() {
   }
   if (state.pending.type === "moneylender") {
     return {
-      title: state.pending.noCopper ? `${sourceName} • No Copper available` : `${sourceName} • Select a Copper to trash for +3 Coins`,
-      status: state.pending.noCopper ? "Nothing to trash. Skip to continue." : selectedCount ? "Copper selected" : "No Copper selected",
+      title: state.pending.noCopper ? `${sourceName} • No Hustle available` : `${sourceName} • Select a Hustle card to trash for +3 Momentum`,
+      status: state.pending.noCopper ? "Nothing to trash. Skip to continue." : selectedCount ? "Hustle selected" : "No Hustle selected",
       tag: "Trash",
-      confirmLabel: "Trash Copper",
+      confirmLabel: "Trash Hustle",
       clearLabel: "Clear",
       finishLabel: "Skip",
       confirmDisabled: state.pending.noCopper || selectedCount !== 1,
@@ -3534,7 +3964,7 @@ function handSelectionMeta() {
         state.pending.type === "trashForGain"
           ? `${sourceName} • Select a card to trash`
           : state.pending.type === "mineTrash"
-            ? `${sourceName} • Select a Treasure to trash`
+            ? `${sourceName} • Select a Resource card to trash`
             : `${sourceName} • Select a card to topdeck`,
       status: selectedCount ? "1 selected" : "Choose 1 card",
       tag: state.pending.type === "topdeckFromHand" ? "Topdeck" : "Trash",
@@ -3542,7 +3972,7 @@ function handSelectionMeta() {
         state.pending.type === "topdeckFromHand"
           ? "Topdeck Selected"
           : state.pending.type === "mineTrash"
-            ? "Trash Treasure"
+            ? "Trash Resource"
             : "Trash Selected",
       clearLabel: "Clear",
       finishLabel: "",
@@ -3575,7 +4005,7 @@ function actionBarMeta() {
   if (!state.pending) {
     return null;
   }
-  const sourceName = cardDefs[state.pending.sourceCardId]?.name || "Current Action";
+  const sourceName = cardDefs[state.pending.sourceCardId]?.name || "Current Play";
 
   if (state.pending.type === "pawnChoice") {
     const chosenLabels = state.pending.chosen.map(choiceLabel);
@@ -3623,8 +4053,8 @@ function actionBarMeta() {
           : "your discard";
     return {
       kind: "message",
-      title: `${sourceName} • Gain a card from Supply`,
-      status: `Choose a Supply card costing up to ${state.pending.maxCost} to gain to ${destination}.`
+      title: `${sourceName} • Add a card from Available Adds`,
+      status: `Choose a card costing up to ${state.pending.maxCost} to gain to ${destination}.`
     };
   }
 
@@ -3711,24 +4141,23 @@ function renderGlossary() {
 }
 
 function renderRunModule() {
-  const roundsLeft = Math.max(0, state.totalRounds - state.round);
   const roundProgress = state.totalRounds ? Math.min(100, Math.max(0, (state.round / state.totalRounds) * 100)) : 0;
   const currentOpponent = state.opponent?.name || state.roundPreview?.opponent?.name || "Upcoming matchup";
   const progressStatus = state.reward
-    ? "Round won"
+    ? "Game won"
     : state.lossShop
       ? "Overtime bank"
     : state.roundPreview
-      ? "Preview ready"
+      ? "Scouting report"
       : state.gameOver
         ? state.runResult === "champion"
           ? "Champion"
-          : "Run over"
-        : "Round in progress";
+          : "Season over"
+        : "Game in progress";
   els.runModule.innerHTML = `
-    <div class="round-progress-row run-progress-row" aria-label="Tournament progress">
+    <div class="round-progress-row run-progress-row" aria-label="Bracket progress">
       <div class="round-progress-copy">
-        <strong>Tournament Progress</strong>
+        <strong>Bracket Progress</strong>
         <div class="round-progress-meta">
           <span class="round-progress-chip round-progress-chip-team">
             ${teamLogoBadgeMarkup(currentOpponent, { shellClass: "round-progress-chip-logo", imageClass: "round-progress-chip-logo-image", placeholderClass: "round-progress-chip-logo-fallback" })}
@@ -3747,20 +4176,18 @@ function renderRunModule() {
 
 function renderProgressModules() {
   const currentOpponent = state.opponent?.name || state.roundPreview?.opponent?.name || "Upcoming matchup";
-  const currentOpponentText = state.opponent?.text || state.roundPreview?.opponent?.text || "Fresh deck each round, 15 rounds per run with seeded bosses and wildcard matchups, and no between-round powerups for now.";
-  const turnsProgress = state.maxTurns ? Math.min(100, Math.max(0, (state.turn / state.maxTurns) * 100)) : 0;
-  const vpProgress = state.target ? Math.min(100, Math.max(0, (scoreGame(state) / state.target) * 100)) : 0;
+  const currentOpponentText = state.opponent?.text || state.roundPreview?.opponent?.text || "Fresh deck each matchup, a 15-game championship path with seeded bosses and wildcard challengers, and no between-game powerups for now.";
   const progressStatus = state.reward
-    ? "Round won"
+    ? "Game won"
     : state.lossShop
       ? "Overtime bank"
       : state.roundPreview
-        ? "Preview ready"
+        ? "Scouting report"
         : state.gameOver
           ? state.runResult === "champion"
             ? "Champion"
-            : "Run over"
-          : "Round in progress";
+            : "Season over"
+          : "Game in progress";
   els.activeTeamSummary.innerHTML = `
     <span class="team-strip-chip team-strip-chip-team">
       ${teamLogoBadgeMarkup(currentOpponent, { shellClass: "team-strip-chip-logo", imageClass: "team-strip-chip-logo-image", placeholderClass: "team-strip-chip-logo-fallback" })}
@@ -3768,18 +4195,7 @@ function renderProgressModules() {
     </span>
     <span class="team-strip-chip">${progressStatus}</span>
   `;
-  els.teamMiniRow.innerHTML = `
-    <div class="progress-pill-row">
-      <div class="progress-pill">
-        <div class="progress-pill-fill" style="width: ${turnsProgress}%;"></div>
-        <span class="progress-pill-label">Turns ${state.turn}/${state.maxTurns}</span>
-      </div>
-      <div class="progress-pill">
-        <div class="progress-pill-fill" style="width: ${vpProgress}%;"></div>
-        <span class="progress-pill-label">VP ${scoreGame(state)}/${state.target}</span>
-      </div>
-    </div>
-  `;
+  els.teamMiniRow.innerHTML = "";
   els.turnTriggerSummary.innerHTML = "";
   els.headerDescription.textContent = currentOpponentText;
   els.headerTeamLogo.innerHTML = teamLogoBadgeMarkup(currentOpponent, {
@@ -3788,7 +4204,7 @@ function renderProgressModules() {
     placeholderClass: "header-team-logo-fallback"
   });
   els.teamLineup.innerHTML = `
-    <p class="team-strip-summary"><strong>Bank:</strong> ${state.bankedTurns} turns, ${bankedVpTotal()} VP</p>
+    <p class="team-strip-summary"><strong>Bank:</strong> ${state.bankedTurns} possessions, ${bankedVpTotal()} points</p>
   `;
   els.teamSupport.innerHTML = `
     <p class="team-strip-summary"><strong>Helpers:</strong> ${
@@ -3799,19 +4215,21 @@ function renderProgressModules() {
 
 function renderTableStatusSummary() {
   const currentOpponent = state.opponent?.name || state.roundPreview?.opponent?.name || "Upcoming matchup";
+  const turnsProgress = state.maxTurns ? Math.min(100, Math.max(0, (state.turn / state.maxTurns) * 100)) : 0;
+  const vpProgress = state.target ? Math.min(100, Math.max(0, (scoreGame(state) / state.target) * 100)) : 0;
   const statusLabel = state.reward
-    ? "Reward"
+    ? "Postgame"
     : state.lossShop
       ? "Overtime"
     : state.roundPreview
-      ? "Preview"
+      ? "Scouting"
       : state.gameOver
         ? state.runResult === "champion"
           ? "Champion"
-          : "Run Over"
+          : "Season Over"
         : state.phase === "buy"
-          ? "Buy Phase"
-          : "Action Phase";
+          ? "Adjustments"
+          : "Play Phase";
 
   els.headerTitle.textContent = currentOpponent;
   els.tableStatusMeta.innerHTML = `
@@ -3819,10 +4237,10 @@ function renderTableStatusSummary() {
       ${teamLogoBadgeMarkup(currentOpponent, { shellClass: "table-status-chip-logo", imageClass: "table-status-chip-logo-image", placeholderClass: "table-status-chip-logo-fallback" })}
       <span>${escapeHtml(currentOpponent)}</span>
     </span>
-    <span class="table-status-chip">R${state.round}/${state.totalRounds}</span>
+    <span class="table-status-chip">G${state.round}/${state.totalRounds}</span>
     ${state.reward || state.lossShop || state.roundPreview || state.gameOver ? `<span class="table-status-chip table-status-chip-primary">${statusLabel}</span>` : ""}
-    <span class="table-status-chip">${state.reward || state.lossShop || state.roundPreview || state.gameOver ? `T${state.turn}/${state.maxTurns}` : `VP ${scoreGame(state)}/${state.target}`}</span>
-    <span class="table-status-chip table-status-chip-subtle">T${state.turn}/${state.maxTurns}</span>
+    <span class="table-status-chip table-status-chip-progress" style="--chip-progress: ${vpProgress}%;">PTS ${scoreGame(state)}/${state.target}</span>
+    <span class="table-status-chip table-status-chip-progress table-status-chip-subtle" style="--chip-progress: ${turnsProgress}%;">POSS ${state.turn}/${state.maxTurns}</span>
   `;
 }
 
@@ -3855,7 +4273,7 @@ function renderRoundRevealBar() {
           : visualState === "complete"
             ? "Won"
             : "Current";
-    const ariaLabel = escapeHtml(`Round ${roundNumber}, ${statusLabel}, ${roundConfig?.name || "Unknown matchup"}`);
+    const ariaLabel = escapeHtml(`Game ${roundNumber}, ${statusLabel}, ${roundConfig?.name || "Unknown matchup"}`);
 
     return `
       <article class="round-mascot-card round-mascot-${visualState}" aria-label="${ariaLabel}" style="--round-hook:url('${ROUND_REVEAL_HOOK}')">
@@ -3874,19 +4292,27 @@ function hasAffordableSupplyCard() {
 }
 
 function currentTurnGuidance() {
+  if (isRoundSetupLoading) {
+    return {
+      phase: "Pregame",
+      title: "Pregame setup",
+      detail: "Your opening hand is being prepared for this matchup.",
+      mode: "setup"
+    };
+  }
   if (state.roundPreview) {
     return {
       phase: "Scouting Report",
       title: "Review the matchup",
-      detail: "Check the win condition and kingdom cards, then begin the round.",
+      detail: "Check the scoring target and available cards, then tip off the game.",
       mode: "modal"
     };
   }
   if (state.reward) {
     return {
-      phase: "Reward",
-      title: "Choose your reward",
-      detail: "Stash one eligible card or spend banked turns on a helper.",
+      phase: "Postgame",
+      title: "Review game results",
+      detail: "Unused possessions and excess points have been banked for the rest of the season.",
       mode: "modal"
     };
   }
@@ -3894,15 +4320,15 @@ function currentTurnGuidance() {
     return {
       phase: "Overtime Bank",
       title: "Spend bank or concede",
-      detail: "You ran out of turns before hitting the VP target.",
+      detail: "You ran out of possessions before hitting the point target.",
       mode: "modal"
     };
   }
   if (state.gameOver) {
     return {
-      phase: "Run Complete",
-      title: state.runResult === "champion" ? "Start a new run when ready" : "Try another run",
-      detail: state.runResult === "champion" ? "You cleared the full tournament." : "This run is over.",
+      phase: "Season Complete",
+      title: state.runResult === "champion" ? "Start a new season when ready" : "Try another season",
+      detail: state.runResult === "champion" ? "You cleared the full championship bracket." : "This season is over.",
       mode: "modal"
     };
   }
@@ -3910,7 +4336,7 @@ function currentTurnGuidance() {
     const meta = actionBarMeta();
     if (meta?.kind === "selection") {
       return {
-        phase: "Resolve Card",
+        phase: "Resolve Play",
         title: meta.confirmDisabled ? "Make your selection" : meta.confirmLabel,
         detail: meta.status,
         mode: "pending"
@@ -3918,7 +4344,7 @@ function currentTurnGuidance() {
     }
     if (meta?.kind === "options") {
       return {
-        phase: "Resolve Card",
+        phase: "Resolve Play",
         title: "Choose an option",
         detail: meta.title,
         mode: "pending"
@@ -3926,14 +4352,14 @@ function currentTurnGuidance() {
     }
     if (meta?.kind === "message") {
       return {
-        phase: "Resolve Card",
+        phase: "Resolve Play",
         title: meta.title.includes("•") ? meta.title.split("•")[1].trim() : "Finish the card effect",
         detail: meta.status,
         mode: "pending"
       };
     }
     return {
-      phase: "Resolve Card",
+      phase: "Resolve Play",
       title: "Finish the current effect",
       detail: pendingPrompt(state),
       mode: "pending"
@@ -3942,91 +4368,120 @@ function currentTurnGuidance() {
   if (state.phase === "action") {
     if (state.actions <= 0) {
       return {
-        phase: "Action Phase",
-        title: "Go to Buy Phase",
-        detail: "You are out of Actions, so your next step is to spend coins.",
+        phase: "Play Phase",
+        title: "Go to Adjustments",
+        detail: "You are out of Plays, so your next step is to spend Momentum.",
         mode: "advance"
       };
     }
     if (!hasActionCardInHand()) {
       return {
-        phase: "Action Phase",
-        title: "Go to Buy Phase",
-        detail: "No Action cards are playable right now.",
+        phase: "Play Phase",
+        title: "Go to Adjustments",
+        detail: "No Play cards are live right now.",
         mode: "advance"
       };
     }
     return {
-      phase: "Action Phase",
+      phase: "Play Phase",
       title: "Play a card",
-      detail: "Tap a highlighted Action card in your hand, or move to Buy Phase when ready.",
+      detail: "Tap a highlighted Play card in your hand, or move to Adjustments when ready.",
       mode: "play"
     };
   }
   if (state.buys <= 0) {
     return {
-      phase: "Cleanup",
-      title: "End turn",
-      detail: "You have used all of your Buys this turn.",
+      phase: "Bench",
+      title: "End possession",
+      detail: "You have used all of your Adds this possession.",
       mode: "advance"
     };
   }
   if (!hasAffordableSupplyCard()) {
     return {
-      phase: "Cleanup",
-      title: "End turn",
-      detail: "Nothing in Supply is affordable right now.",
+      phase: "Bench",
+      title: "End possession",
+      detail: "Nothing on the board is in range right now.",
       mode: "advance"
     };
   }
   return {
-    phase: "Buy Phase",
-    title: "Buy a card",
-    detail: "Tap a highlighted Supply card to gain it, or end your turn when finished.",
+    phase: "Adjustments",
+    title: "Make an add",
+    detail: "Tap a highlighted card on the board to add it, or end the possession when finished.",
     mode: "buy"
   };
 }
 
 function canTurnBannerAdvance() {
-  return currentTurnGuidance().mode === "advance" && !isHandDealing && !state.pending && !state.reward && !state.lossShop && !state.roundPreview && !state.gameOver;
+  return currentTurnGuidance().mode === "advance" && !isRoundSetupLoading && !isHandDealing && !state.pending && !state.reward && !state.lossShop && !state.roundPreview && !state.gameOver;
 }
 
 function renderTurnBanner() {
   const guidance = currentTurnGuidance();
-  const showingDealStatus = isHandDealing && !state.pending && !state.reward && !state.lossShop && !state.roundPreview && !state.gameOver;
-  const actionable = !showingDealStatus && canTurnBannerAdvance();
+  const showingSetupStatus = isRoundSetupLoading && !state.pending && !state.reward && !state.lossShop && !state.roundPreview && !state.gameOver;
+  const showingDealStatus = !showingSetupStatus && isHandDealing && !state.pending && !state.reward && !state.lossShop && !state.roundPreview && !state.gameOver;
+  const actionable = !showingSetupStatus && !showingDealStatus && canTurnBannerAdvance();
   els.turnBanner.disabled = !actionable;
-  els.turnBanner.dataset.mode = showingDealStatus ? "drawing" : guidance.mode;
+  els.turnBanner.dataset.mode = showingSetupStatus ? "setup" : showingDealStatus ? "drawing" : guidance.mode;
   els.turnBanner.classList.toggle("turn-banner-actionable", actionable);
   els.turnBanner.innerHTML = `
-    <strong>${showingDealStatus ? "Drawing..." : guidance.title}</strong>
+    <strong>${showingSetupStatus ? "Pregame setup" : showingDealStatus ? "Drawing..." : guidance.title}</strong>
   `;
   els.turnBannerDetail.innerHTML = `
     <span class="turn-banner-status-row">
       <span class="turn-detail-chip">Currently</span>
-      <span class="turn-detail-chip turn-detail-chip-phase">${escapeHtml(showingDealStatus ? "Drawing..." : guidance.phase)}</span>
+      <span class="turn-detail-chip turn-detail-chip-phase">${escapeHtml(showingSetupStatus ? "Pregame" : showingDealStatus ? "Drawing..." : guidance.phase)}</span>
     </span>
-    <span class="turn-banner-status-copy">${escapeHtml(showingDealStatus ? "Your new hand is falling into place." : guidance.detail)}</span>
+    <span class="turn-banner-status-copy">${escapeHtml(showingSetupStatus ? "The matchup is getting set before your opening hand hits the floor." : showingDealStatus ? "Your new hand is falling into place." : guidance.detail)}</span>
   `;
 }
 
 function renderResourceBar() {
   const resources = [
-    { key: "actions", label: "Actions", value: state.actions },
-    { key: "coins", label: "Coins", value: state.coins },
-    { key: "buys", label: "Buys", value: state.buys },
-    { key: "turn", label: "Turn", value: `${state.turn}/${state.maxTurns}` }
+    { key: "actions", label: "Actions", value: state.actions, tone: "turn" },
+    { key: "coins", label: "Spend", value: state.coins, tone: "turn" },
+    { key: "buys", label: "Buys", value: state.buys, tone: "turn" },
+    { key: "turn", label: "Poss", value: `${state.turn}/${state.maxTurns}`, tone: "run" },
+    { key: "vp", label: "PTS", value: `${scoreGame(state)}/${state.target}`, tone: "run" }
   ];
   els.resourceBar.innerHTML = resources
     .map(
       (resource) => `
-        <div class="resource-pill" data-resource="${resource.key}">
+        <div class="resource-pill resource-pill--${resource.tone}" data-resource="${resource.key}">
           <span>${resource.label}</span>
           <strong>${resource.value}</strong>
         </div>
       `
     )
     .join("");
+}
+
+function mainProgressMarkup() {
+  const currentOpponent = state.opponent?.name || state.roundPreview?.opponent?.name || "Upcoming matchup";
+  const turnsProgress = state.maxTurns ? Math.min(100, Math.max(0, (state.turn / state.maxTurns) * 100)) : 0;
+  const vpProgress = state.target ? Math.min(100, Math.max(0, (scoreGame(state) / state.target) * 100)) : 0;
+  return `
+    <div class="prompt-progress-shell">
+      <div class="prompt-progress-head">
+        <span class="team-strip-chip team-strip-chip-team">
+          ${teamLogoBadgeMarkup(currentOpponent, { shellClass: "team-strip-chip-logo", imageClass: "team-strip-chip-logo-image", placeholderClass: "team-strip-chip-logo-fallback" })}
+          <span>${escapeHtml(currentOpponent)}</span>
+        </span>
+        <span class="team-strip-chip">G${state.round}/${state.totalRounds}</span>
+      </div>
+      <div class="progress-pill-row progress-pill-row--controls">
+        <div class="progress-pill progress-pill--turns">
+          <div class="progress-pill-fill" style="width: ${turnsProgress}%;"></div>
+          <span class="progress-pill-label">Poss ${state.turn}/${state.maxTurns}</span>
+        </div>
+        <div class="progress-pill progress-pill--vp">
+          <div class="progress-pill-fill" style="width: ${vpProgress}%;"></div>
+          <span class="progress-pill-label">PTS ${scoreGame(state)}/${state.target}</span>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function renderPhaseModule() {
@@ -4039,9 +4494,9 @@ function renderPhaseModule() {
   }
   els.phaseModule.innerHTML = `
     <div class="phase-track" aria-label="Turn phases">
-      <div class="phase-step ${classes[0]}">Play Cards</div>
-      <div class="phase-step ${classes[1]}">Buy Cards</div>
-      <div class="phase-step ${classes[2]}">End Turn</div>
+      <div class="phase-step ${classes[0]}">Make some Plays</div>
+      <div class="phase-step ${classes[1]}">Buy some Plays</div>
+      <div class="phase-step ${classes[2]}">Reset</div>
     </div>
   `;
 }
@@ -4089,7 +4544,7 @@ function renderMarket() {
     btn.addEventListener("click", () => dispatch({ type: "CLICK_MARKET", cardId: id }));
     btn.innerHTML = cardMarkup(
       card,
-      `${isEmpty ? '<span class="supply-badge">Empty</span><br>' : ""}<small class="card-supply">Supply: ${count}</small>`
+      `${isEmpty ? '<span class="supply-badge">Empty</span><br>' : ""}<small class="card-supply">Available: ${count}</small>`
     );
     els.market.appendChild(btn);
   }
@@ -4172,17 +4627,23 @@ function renderHandModeBar() {
 }
 
 function renderHand() {
-  els.hand.innerHTML = "";
   els.handDeckPile.innerHTML = `<span>Deck</span><strong>${state.deck.length}</strong>`;
   els.handDiscardPile.innerHTML = `<span>Discard</span><strong>${state.discard.length}</strong>`;
+  if (isRoundSetupLoading && !state.roundPreview && !state.reward && !state.lossShop && !state.gameOver) {
+    els.hand.innerHTML = `
+      <div class="hand-setup-placeholder" role="status" aria-live="polite">
+        <strong>Getting set up</strong>
+        <p>Your opening hand is being dealt for this matchup.</p>
+        <div class="hand-setup-bar" aria-hidden="true">
+          <div class="hand-setup-fill"></div>
+        </div>
+      </div>
+    `;
+    return;
+  }
   const handMeta = handSelectionMeta();
-  const stashable = new Set(
-    stashableCardIndices(state)
-      .filter((entry) => entry.zone === "hand" && entry.stashable)
-      .map((entry) => entry.index)
-  );
 
-  state.hand.forEach((id, index) => {
+  const buildHandCardButton = (id, index) => {
     const card = cardDefs[id];
     const btn = document.createElement("button");
     btn.className = `card ${card.type}`;
@@ -4203,6 +4664,8 @@ function renderHand() {
     btn.disabled = disabled;
     btn.type = "button";
     btn.style.setProperty("--i", index);
+    btn.dataset.cardId = id;
+    btn.dataset.handSource = state.handSources[index] || "";
     btn.setAttribute("aria-label", `${card.name}, cost ${card.cost}, ${card.text}`);
     btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
     btn.addEventListener("click", () =>
@@ -4216,16 +4679,27 @@ function renderHand() {
     if (state.handSources[index] === "stash") {
       badges.push('<span class="selection-tag">Stash</span>');
     }
-    if (state.reward && stashable.has(index)) {
-      badges.push('<span class="selection-tag">Stashable</span>');
-    }
-    if (state.reward && state.handSources[index] === "gained") {
-      badges.push('<span class="selection-tag">No Stash</span>');
-    }
 
     btn.innerHTML = cardMarkup(card, badges.join(""));
-    els.hand.appendChild(btn);
-  });
+    return btn;
+  };
+
+  const existingCards = Array.from(els.hand.querySelectorAll("button.card"));
+  const canAppendOnly =
+    existingCards.length > 0 &&
+    state.hand.length === existingCards.length + 1 &&
+    existingCards.every((cardEl, index) => cardEl.dataset.cardId === state.hand[index] && cardEl.dataset.handSource === (state.handSources[index] || ""));
+
+  if (canAppendOnly) {
+    const newIndex = state.hand.length - 1;
+    const appended = buildHandCardButton(state.hand[newIndex], newIndex);
+    els.hand.appendChild(appended);
+  } else {
+    els.hand.innerHTML = "";
+    state.hand.forEach((id, index) => {
+      els.hand.appendChild(buildHandCardButton(id, index));
+    });
+  }
 
   if (!state.hand.length) {
     els.hand.innerHTML = "<p>No cards in hand.</p>";
@@ -4293,15 +4767,15 @@ function renderZones() {
 
 function renderLog() {
   const statusText = state.reward
-    ? "ROUND WON"
+    ? "GAME WON"
     : state.lossShop
       ? "OVERTIME BANK"
     : state.roundPreview
-      ? "ROUND PREVIEW"
+      ? "MATCHUP PREVIEW"
     : state.gameOver
       ? state.runResult === "champion"
-        ? "TOURNAMENT WON"
-        : "GAME OVER"
+        ? "CHAMPIONSHIP WON"
+        : "SEASON OVER"
       : "IN PROGRESS";
   els.log.innerHTML = `
     ${state.log.map((line) => `<p>${line}</p>`).join("")}
@@ -4311,19 +4785,19 @@ function renderLog() {
 
 function renderControls() {
   const guidance = currentTurnGuidance();
-  els.prompt.innerHTML = `<strong>${guidance.title}</strong><span>${guidance.detail}</span>`;
+  els.prompt.innerHTML = `${mainProgressMarkup()}<strong>${guidance.title}</strong><span>${guidance.detail}</span>`;
   const pendingCanAdvance = ["topdeckFromDiscard"].includes(state.pending?.type);
-  els.advanceBtn.disabled = state.gameOver || Boolean(state.reward) || Boolean(state.lossShop) || Boolean(state.roundPreview) || (Boolean(state.pending) && !pendingCanAdvance);
+  els.advanceBtn.disabled = isRoundSetupLoading || state.gameOver || Boolean(state.reward) || Boolean(state.lossShop) || Boolean(state.roundPreview) || (Boolean(state.pending) && !pendingCanAdvance);
   els.choiceButtons.innerHTML = "";
   els.advanceBtn.classList.remove("next-action", "secondary-action");
 
   if (state.pending) {
-    els.advanceBtn.textContent = pendingCanAdvance ? "Skip" : "Resolve Current Card";
+    els.advanceBtn.textContent = pendingCanAdvance ? "Skip" : "Resolve Current Play";
     els.advanceBtn.classList.add("secondary-action");
     return;
   }
   if (state.reward) {
-    els.advanceBtn.textContent = "Choose Reward";
+    els.advanceBtn.textContent = "Game Won";
     els.advanceBtn.classList.add("secondary-action");
     return;
   }
@@ -4338,11 +4812,11 @@ function renderControls() {
     return;
   }
   if (state.gameOver) {
-    els.advanceBtn.textContent = state.runResult === "champion" ? "Tournament Complete" : "Run Over";
+    els.advanceBtn.textContent = state.runResult === "champion" ? "Championship Complete" : "Season Over";
     els.advanceBtn.classList.add("secondary-action");
     return;
   }
-  els.advanceBtn.textContent = state.phase === "action" ? "Go to Buy Phase" : "End Turn";
+  els.advanceBtn.textContent = state.phase === "action" ? "Go to Adjustments" : "End Possession";
   els.advanceBtn.classList.add(currentTurnGuidance().mode === "advance" ? "next-action" : "secondary-action");
 }
 
@@ -4355,12 +4829,17 @@ function pulseElement(element, className) {
   element.classList.add(className);
 }
 
+function scrollToTopSmooth() {
+  globalThis.scrollTo({ top: 0, behavior: "smooth" });
+}
+
 function animateUiChanges() {
   const snapshot = {
     actions: state.actions,
     coins: state.coins,
     buys: state.buys,
     turn: state.turn,
+    vp: scoreGame(state),
     phase: state.phase,
     inPlay: state.inPlay.length,
     discard: state.discard.length,
@@ -4369,7 +4848,7 @@ function animateUiChanges() {
   };
 
   if (previousRenderSnapshot) {
-    ["actions", "coins", "buys", "turn"].forEach((key) => {
+    ["actions", "coins", "buys", "turn", "vp"].forEach((key) => {
       if (previousRenderSnapshot[key] !== snapshot[key]) {
         pulseElement(els.resourceBar.querySelector(`[data-resource="${key}"]`), "resource-pill-bump");
       }
@@ -4390,6 +4869,9 @@ function animateUiChanges() {
     if (previousRenderSnapshot.phase === "action" && snapshot.phase === "buy" && previousRenderSnapshot.turn === snapshot.turn) {
       els.supplyHeading.scrollIntoView({ behavior: "smooth", block: "start" });
     }
+    if (snapshot.turn > previousRenderSnapshot.turn) {
+      scrollToTopSmooth();
+    }
   } else if (snapshot.handCount > 0) {
     startHandDealAnimation(snapshot.handCount);
   }
@@ -4399,20 +4881,23 @@ function animateUiChanges() {
 
 function renderOutcomeModal() {
   if (!els.welcomeScreen.hidden) {
+    currentChampionEntryId = null;
     els.outcomeModal.hidden = true;
     els.outcomeContent.innerHTML = "";
-    els.outcomeContent.classList.remove("preview-card", "reward-summary-card");
+    resetOutcomePresentation();
     return;
   }
 
   if (!state.roundPreview && !state.reward && !state.lossShop && !state.gameOver) {
+    currentChampionEntryId = null;
     els.outcomeModal.hidden = true;
     els.outcomeContent.innerHTML = "";
-    els.outcomeContent.classList.remove("preview-card", "reward-summary-card");
+    resetOutcomePresentation();
     return;
   }
 
   if (state.roundPreview) {
+    currentChampionEntryId = null;
     const previewSupply = state.kingdom
       .map((id) => `<span class="preview-supply-chip ${cardDefs[id].type}">${cardDefs[id].name}</span>`)
       .join("");
@@ -4421,12 +4906,12 @@ function renderOutcomeModal() {
     const vpMeter = Math.max(10, Math.round((state.target / threatScale) * 100));
     const turnMeter = Math.max(10, Math.round((state.maxTurns / threatScale) * 100));
 
+    delete els.outcomeModal.dataset.state;
     els.outcomeModal.hidden = false;
-    els.outcomeContent.classList.add("preview-card");
-    els.outcomeContent.classList.remove("reward-summary-card");
+    els.outcomeContent.className = "outcome-card preview-card";
     els.outcomeContent.innerHTML = `
       <section class="preview-main-card">
-        <div class="preview-round-banner">Round ${state.round}</div>
+        <div class="preview-round-banner">Game ${state.round}</div>
         <div class="preview-hero">
           <div class="preview-opponent-card preview-matchup-card">
             <div class="preview-opponent-logo-shell preview-opponent-logo-shell-large">
@@ -4445,7 +4930,7 @@ function renderOutcomeModal() {
               <div class="preview-threat-metric">
                 <div class="preview-threat-value-row">
                   <strong>${state.target}</strong>
-                  <span class="preview-threat-unit">VP</span>
+                  <span class="preview-threat-unit">PTS</span>
                 </div>
                 <div class="preview-threat-meter" aria-hidden="true">
                   <span class="preview-threat-meter-fill" style="width: ${vpMeter}%;"></span>
@@ -4454,14 +4939,14 @@ function renderOutcomeModal() {
               <div class="preview-threat-metric">
                 <div class="preview-threat-value-row">
                   <strong>${state.maxTurns}</strong>
-                  <span class="preview-threat-unit">Turns</span>
+                  <span class="preview-threat-unit">POSS</span>
                 </div>
                 <div class="preview-threat-meter" aria-hidden="true">
                   <span class="preview-threat-meter-fill preview-threat-meter-fill-alt" style="width: ${turnMeter}%;"></span>
                 </div>
               </div>
             </div>
-            <p>Hit the target before time runs out.</p>
+            <p>Hit the point target before the possessions run out.</p>
           </article>
         </div>
         <section class="preview-supply-panel">
@@ -4472,184 +4957,155 @@ function renderOutcomeModal() {
           <div class="preview-supply-row">${previewSupply}</div>
         </section>
         <div class="victory-actions preview-actions">
-          <button id="beginRoundBtn" class="next-action" type="button">Begin Round</button>
+          <button id="beginRoundBtn" class="next-action" type="button">Tip Off</button>
         </div>
       </section>
       <section class="preview-progress-card">
-        ${tournamentTimelineMarkup(state.round, state.totalRounds, "preview", `${roundsRemaining} rounds remaining`)}
+        ${tournamentTimelineMarkup(state.round, state.totalRounds, "preview", `${roundsRemaining} games remaining`)}
       </section>
     `;
     els.outcomeContent.querySelector("#beginRoundBtn").addEventListener("click", () => dispatch({ type: "DISMISS_ROUND_PREVIEW" }));
     return;
   }
 
-  els.outcomeContent.classList.remove("preview-card");
-
   if (state.reward) {
-    const stashableCards = stashableCardIndices(state);
-    const turnsUsed = state.turn;
-    const affordableHelpers = state.reward.helperShop.filter((id) => state.bankedTurns >= helperDefs[id].cost);
-    const recapHandCards = stashableCards
-      .map((entry) => {
-        const card = cardDefs[entry.cardId];
-        const selectable = entry.stashable;
-        const source = entry.source;
-        const badges = [
-          source === "stash" ? '<span class="selection-tag">Stash</span>' : "",
-          source === "gained" ? '<span class="selection-tag">Gained This Turn</span>' : ""
-        ]
-          .filter(Boolean)
-          .join("");
-        return `
-          <button
-            type="button"
-            class="card ${card.type} reward-card-choice ${selectable ? "reward-card-selectable" : "reward-card-locked"}"
-            data-stash-zone="${entry.zone}"
-            data-stash-index="${entry.index}"
-            ${selectable ? "" : "disabled"}
-          >
-            ${rewardCardMarkup(card, badges)}
-          </button>
-        `;
-      })
-      .join("");
-    const helperCards = state.reward.helperShop
-      .map((id) => {
-        const helper = helperDefs[id];
-        const affordable = state.bankedTurns >= helper.cost;
-        return `
-          <button type="button" class="helper-choice-card ${affordable ? "helper-choice-card-affordable" : "helper-choice-card-locked"}" data-helper-id="${id}" ${affordable ? "" : "disabled"}>
-            <div class="helper-choice-topline">
-              <strong>${helper.name}</strong>
-              <span class="supply-badge">${helper.cost} bank</span>
-            </div>
-            <p>${helper.text}</p>
-          </button>
-        `;
-      })
-      .join("");
+    currentChampionEntryId = null;
+    const nextRound = Math.min(state.totalRounds, state.round + 1);
+    const currentScore = scoreGame(state);
+    const turnsProgress = clampPercent((state.turn / Math.max(1, state.maxTurns)) * 100);
+    const vpProgress = clampPercent((currentScore / Math.max(1, state.target)) * 100);
+    const opponentName = state.opponent?.name || "Opponent";
+    const turnsRemaining = Math.max(0, state.maxTurns - state.turn);
+    const roundsRemaining = Math.max(0, state.totalRounds - state.round);
 
-    els.outcomeModal.hidden = false;
-    els.outcomeContent.classList.add("reward-summary-card");
+    setOutcomePresentation("reward", "outcome-card--game outcome-card--reward");
     els.outcomeContent.innerHTML = `
-      <h2>Round ${state.round} Won</h2>
-      <p class="reward-recap-copy">You won the game with ${turnsUsed} out of ${state.maxTurns} turns.</p>
-      ${tournamentTimelineMarkup(state.round + 1, state.totalRounds, "reward")}
-      <section class="reward-bank-strip">
-        <article class="reward-bank-chip">
-          <span>Turns Banked</span>
-          <strong>+${state.reward.bankGain.turns}</strong>
-        </article>
-        <article class="reward-bank-chip">
-          <span>VP Banked</span>
-          <strong>+${state.reward.bankGain.vp}</strong>
-        </article>
-        <article class="reward-bank-chip">
-          <span>Total Turns</span>
-          <strong>${state.bankedTurns}</strong>
-        </article>
-        <article class="reward-bank-chip">
-          <span>Total VP</span>
-          <strong>${bankedVpTotal()}</strong>
-        </article>
-      </section>
-      <section class="reward-section">
-        <div class="reward-section-head">
-          <h3>Stash or Helper</h3>
-          <p>Choose one reward. Stash a non-VP card from the final hand, or buy one helper with banked turns. Excess VP is now banked for emergency rescues.</p>
+      <div class="game-modal-shell">
+        ${outcomeHeroMarkup({
+          badge: "WIN",
+          eyebrow: `Game ${state.round} complete`,
+          title: "Game Won",
+          detail: opponentName,
+          summary: `${opponentName} went down with ${currentScore} points on possession ${state.turn}. Unused possessions and excess points are now banked for later overtime moments.`
+        })}
+        <section class="game-modal-band">
+          ${outcomeMeterMarkup("Score pace", `${currentScore} / ${state.target} PTS`, vpProgress, `${Math.max(0, currentScore - state.target)} points banked beyond the target.`, "success")}
+          ${outcomeMeterMarkup("Possession usage", `${state.turn} / ${state.maxTurns} possessions`, turnsProgress, `${turnsRemaining} possessions left at the finish.`, "neutral")}
+        </section>
+        <section class="game-modal-section">
+          ${outcomeSectionHeadMarkup("Banked gains", "What this win saved", "These resources stay with the season and can be spent in overtime rescue moments later.")}
+          <div class="game-modal-scoreboard">
+            ${outcomeStatMarkup("Possessions banked", `+${state.reward.bankGain.turns}`, "Added from unused possessions.", "success")}
+            ${outcomeStatMarkup("Points banked", `+${state.reward.bankGain.vp}`, "Added from points above the target.", "success")}
+            ${outcomeStatMarkup("Banked possessions", `${state.bankedTurns}`, "Current overtime fuel.", "neutral")}
+            ${outcomeStatMarkup("Banked points", `${bankedVpTotal()}`, "Available for matchup resets.", "neutral")}
+          </div>
+        </section>
+        <section class="game-modal-section game-modal-section--progress">
+          ${outcomeSectionHeadMarkup("Bracket progress", "Momentum carries forward", `${roundsRemaining} game${roundsRemaining === 1 ? "" : "s"} left in the bracket.`)}
+          ${tournamentTimelineMarkup(nextRound, state.totalRounds, "reward", `Game ${nextRound} is next.`)}
+        </section>
+        <div class="victory-actions game-modal-actions">
+          <button id="skipRewardBtn" class="next-action" type="button">Next Matchup</button>
         </div>
-        <div class="reward-section-head">
-          <h4>End Of Round Cards</h4>
-          <p>Action and Treasure cards from your remaining hand or cards in play can be stashed. Victory cards cannot be stashed.</p>
-        </div>
-        <div class="reward-hand-grid">${recapHandCards || "<p>No cards in the final hand.</p>"}</div>
-      </section>
-      <section class="reward-section">
-        <div class="reward-section-head">
-          <h4>Helpers</h4>
-          <p>Spend banked turns on a persistent helper instead of taking a stash card.</p>
-        </div>
-        <div class="reward-helper-row">${helperCards || "<p>No helpers available.</p>"}</div>
-      </section>
-      ${
-        !stashableCards.some((entry) => entry.stashable) && affordableHelpers.length === 0
-          ? '<div class="victory-actions"><button id="skipRewardBtn" type="button">Continue</button></div>'
-          : ""
-      }
+      </div>
     `;
-    els.outcomeContent.querySelectorAll("[data-stash-index]").forEach((button) => {
-      button.addEventListener("click", () =>
-        dispatch({
-          type: "CHOOSE_STASH_REWARD",
-          zone: button.dataset.stashZone,
-          index: Number(button.dataset.stashIndex)
-        })
-      );
-    });
-    els.outcomeContent.querySelectorAll("[data-helper-id]").forEach((button) => {
-      button.addEventListener("click", () => dispatch({ type: "BUY_HELPER_REWARD", helperId: button.dataset.helperId }));
-    });
-    const skipRewardBtn = els.outcomeContent.querySelector("#skipRewardBtn");
-    if (skipRewardBtn) {
-      skipRewardBtn.addEventListener("click", () => dispatch({ type: "SKIP_REWARD" }));
-    }
+    els.outcomeContent.querySelector("#skipRewardBtn").addEventListener("click", () => dispatch({ type: "SKIP_REWARD" }));
     return;
   }
 
   if (state.lossShop) {
+    currentChampionEntryId = null;
+    const currentScore = scoreGame(state);
+    const vpShort = Math.max(0, state.target - currentScore);
+    const selectedHelperId = state.lossShop.helperShop.includes(selectedRescueHelperId) ? selectedRescueHelperId : null;
+    selectedRescueHelperId = selectedHelperId;
+    const selectedHelper = selectedHelperId ? rescueHelperDefs[selectedHelperId] : null;
     const rescueCards = state.lossShop.helperShop
       .map((id) => {
         const helper = rescueHelperDefs[id];
         const affordable = helper && (state.bankedTurns >= (helper.cost?.turns || 0)) && (bankedVpTotal() >= (helper.cost?.vp || 0));
+        const selected = id === selectedHelperId;
         if (!helper) {
           return "";
         }
         return `
-          <button type="button" class="helper-choice-card ${affordable ? "helper-choice-card-affordable" : "helper-choice-card-locked"}" data-rescue-helper-id="${id}" ${affordable ? "" : "disabled"}>
+          <button
+            type="button"
+            class="helper-choice-card ${affordable ? "helper-choice-card-affordable" : "helper-choice-card-locked"} ${selected ? "helper-choice-card-selected" : ""}"
+            data-helper-tone="${rescueHelperTone(id)}"
+            data-rescue-helper-id="${id}"
+            aria-pressed="${selected ? "true" : "false"}"
+            ${affordable ? "" : "disabled"}
+          >
+            <span class="helper-choice-kicker">${escapeHtml(rescueHelperTagline(id))}</span>
             <div class="helper-choice-topline">
-              <strong>${helper.name}</strong>
-              <span class="supply-badge">${rescueCostLabel(helper.cost)}</span>
+              <strong>${escapeHtml(helper.name)}</strong>
+              <span class="helper-choice-cost">${escapeHtml(rescueCostLabel(helper.cost))}</span>
             </div>
-            <p>${helper.text}</p>
+            <p>${escapeHtml(helper.text)}</p>
           </button>
         `;
       })
       .join("");
 
-    els.outcomeModal.hidden = false;
-    els.outcomeContent.classList.add("reward-summary-card");
+    setOutcomePresentation("lossshop", "outcome-card--game outcome-card--lossshop");
     els.outcomeContent.innerHTML = `
-      <h2>Out Of Turns</h2>
-      <p class="reward-recap-copy">You finished turn ${state.turn} at ${scoreGame(state)} VP and needed ${state.target} VP. Spend banked assets to keep the round alive.</p>
-      <section class="reward-bank-strip">
-        <article class="reward-bank-chip">
-          <span>Turn Budget</span>
-          <strong>${state.turn}/${state.maxTurns}</strong>
-        </article>
-        <article class="reward-bank-chip">
-          <span>Banked Turns</span>
-          <strong>${state.bankedTurns}</strong>
-        </article>
-        <article class="reward-bank-chip">
-          <span>Banked VP</span>
-          <strong>${bankedVpTotal()}</strong>
-        </article>
-      </section>
-      <section class="reward-section">
-        <div class="reward-section-head">
-          <h3>Emergency Helpers</h3>
-          <p>Add time or reset the round. “Add 1 Turn” can be stacked repeatedly here before you continue into overtime.</p>
+      <div class="game-modal-shell">
+        ${outcomeHeroMarkup({
+          badge: "OT",
+          eyebrow: state.lossShop.canContinue ? "Overtime ready" : `Game ${state.round} on the line`,
+          title: "Out Of Possessions",
+          detail: state.opponent?.name || "Current matchup",
+          summary: state.lossShop.canContinue
+            ? "You bought enough time to keep playing. Take the next possession now, or spend more banked assets before you go back in."
+            : `You hit possession ${state.maxTurns} at ${currentScore} points, ${vpShort} short of the target. You are out of possessions, but the season can still be saved.`
+        })}
+        <section class="game-modal-band">
+          ${outcomeMeterMarkup("Score pressure", `${currentScore} / ${state.target} PTS`, clampPercent((currentScore / Math.max(1, state.target)) * 100), `${vpShort} points still needed.`, "warning")}
+          ${outcomeMeterMarkup("Clock spent", `${state.turn} / ${state.maxTurns} possessions`, clampPercent((state.turn / Math.max(1, state.maxTurns)) * 100), "The possession clock is empty.", "warning")}
+        </section>
+        <section class="game-modal-section">
+          ${outcomeSectionHeadMarkup("Season status", "What you still have to work with", "Banked assets are your lifelines here. Possession adds spend possessions, while a full replay spends points.")}
+          <div class="game-modal-scoreboard game-modal-scoreboard--tight">
+            ${outcomeStatMarkup("Short by", `${vpShort} PTS`, "Needed to hit the scoring target.", "warning")}
+            ${outcomeStatMarkup("Possession budget", `${state.turn}/${state.maxTurns}`, "No possessions remain on the game clock.", "warning")}
+            ${outcomeStatMarkup("Banked possessions", `${state.bankedTurns}`, "Spend these to add overtime.", "neutral")}
+            ${outcomeStatMarkup("Banked points", `${bankedVpTotal()}`, "Spend these to replay the matchup.", "neutral")}
+          </div>
+        </section>
+        <section class="game-modal-section">
+          ${outcomeSectionHeadMarkup("Emergency helpers", "Choose a lifeline", "Pick a rescue option first, then confirm the spend when you are ready.")}
+          <div class="reward-helper-row">${rescueCards}</div>
+          <div class="lossshop-selection-summary">
+            <span class="lossshop-selection-label">Selected</span>
+            <strong>${escapeHtml(selectedHelper?.name || "No lifeline selected yet")}</strong>
+            <span>${escapeHtml(selectedHelper ? `${rescueCostLabel(selectedHelper.cost)} • ${selectedHelper.text}` : "Choose one of the emergency helpers above to confirm the purchase.")}</span>
+          </div>
+        </section>
+        <div class="victory-actions game-modal-actions">
+          <button id="confirmLossShopBtn" class="next-action" type="button" ${selectedHelper ? "" : "disabled"}>
+            ${escapeHtml(selectedHelper ? `Confirm ${selectedHelper.name}` : "Confirm Purchase")}
+          </button>
+          ${state.lossShop.canContinue ? '<button id="continueLossShopBtn" class="secondary-action" type="button">Play Overtime Possession</button>' : ""}
+          <button id="declineLossShopBtn" class="secondary-action" type="button">End Season</button>
         </div>
-        <div class="reward-helper-row">${rescueCards}</div>
-      </section>
-      <div class="victory-actions">
-        ${state.lossShop.canContinue ? '<button id="continueLossShopBtn" class="next-action" type="button">Start Next Turn</button>' : ""}
-        <button id="declineLossShopBtn" type="button">End Run</button>
       </div>
     `;
     els.outcomeContent.querySelectorAll("[data-rescue-helper-id]").forEach((button) => {
-      button.addEventListener("click", () => dispatch({ type: "BUY_RESCUE_HELPER", helperId: button.dataset.rescueHelperId }));
+      button.addEventListener("click", () => {
+        selectedRescueHelperId = button.dataset.rescueHelperId === selectedRescueHelperId ? null : button.dataset.rescueHelperId;
+        renderOutcomeModal();
+      });
     });
+    const confirmLossShopBtn = els.outcomeContent.querySelector("#confirmLossShopBtn");
+    if (confirmLossShopBtn) {
+      confirmLossShopBtn.addEventListener("click", () => {
+        if (selectedRescueHelperId) {
+          dispatch({ type: "BUY_RESCUE_HELPER", helperId: selectedRescueHelperId });
+        }
+      });
+    }
     const continueLossShopBtn = els.outcomeContent.querySelector("#continueLossShopBtn");
     if (continueLossShopBtn) {
       continueLossShopBtn.addEventListener("click", () => dispatch({ type: "CONTINUE_FROM_LOSS_SHOP" }));
@@ -4658,25 +5114,143 @@ function renderOutcomeModal() {
     return;
   }
 
-  els.outcomeContent.classList.remove("reward-summary-card");
-  const title = state.runResult === "champion" ? "Championship Won" : "Tournament Over";
-  const body =
-    state.runResult === "champion"
-      ? `You cleared all ${state.totalRounds} rounds.`
-      : `The run ended on round ${state.round}.`;
-  els.outcomeModal.hidden = false;
-  els.outcomeContent.innerHTML = `
-    <h2>${title}</h2>
-    <p>${body}</p>
-    <div class="victory-actions">
-      <button id="outcomeRestartBtn" type="button">New Run</button>
-    </div>
-  `;
+  const currentScore = scoreGame(state);
+  const turnsRemaining = Math.max(0, state.maxTurns - state.turn);
+  const opponentName = state.opponent?.name || "Final matchup";
+  const runCompletion = clampPercent((state.round / Math.max(1, state.totalRounds)) * 100);
+
+  if (state.runResult === "champion") {
+    if (!currentChampionEntryId) {
+      currentChampionEntryId = `champ-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    }
+    const leaderboardEntries = sortLeaderboardEntries(loadLeaderboardEntries());
+    const hasSavedCurrentWin = leaderboardEntries.some((entry) => entry.id === currentChampionEntryId);
+    setOutcomePresentation("champion", "outcome-card--game outcome-card--champion");
+    els.outcomeContent.innerHTML = `
+      <div class="game-modal-shell">
+        ${outcomeHeroMarkup({
+          badge: "CUP",
+          eyebrow: "Bracket complete",
+          title: "Championship Won",
+          detail: opponentName,
+          summary: `You cleared all ${state.totalRounds} games and closed the bracket in style. The championship is yours.`
+        })}
+        <section class="game-modal-band">
+          ${outcomeMeterMarkup("Final game score", `${currentScore} / ${state.target} PTS`, clampPercent((currentScore / Math.max(1, state.target)) * 100), `${Math.max(0, currentScore - state.target)} points above the final target.`, "celebration")}
+          ${outcomeMeterMarkup("Bracket completion", `${state.totalRounds} / ${state.totalRounds} games`, 100, "Every matchup cleared.", "celebration")}
+        </section>
+        <section class="game-modal-section">
+          ${outcomeSectionHeadMarkup("Victory summary", "The championship is yours", "A clean reset starts a fresh season whenever you want to climb again.")}
+          <div class="game-modal-scoreboard">
+            ${outcomeStatMarkup("Games cleared", `${state.totalRounds}/${state.totalRounds}`, "The full bracket.", "celebration")}
+            ${outcomeStatMarkup("Possessions left", `${turnsRemaining}`, "Still on the clock in the clincher.", "celebration")}
+            ${outcomeStatMarkup("Banked possessions", `${state.bankedTurns}`, "Resources carried through the season.", "neutral")}
+            ${outcomeStatMarkup("Banked points", `${bankedVpTotal()}`, "Saved across the bracket.", "neutral")}
+          </div>
+        </section>
+        <section class="game-modal-section game-modal-section--leaderboard">
+          ${outcomeSectionHeadMarkup("Leaderboard", "Put this championship on the board", "Ranking uses final banked assets first, then the most recent win.")}
+          <div class="champion-entry-row">
+            <label class="champion-entry-field" for="leaderboardInitialsInput">
+              <span>Your initials</span>
+              <input
+                id="leaderboardInitialsInput"
+                class="champion-entry-input"
+                type="text"
+                inputmode="text"
+                maxlength="3"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="AAA"
+                ${hasSavedCurrentWin ? "disabled" : ""}
+              />
+            </label>
+            <button id="saveLeaderboardBtn" class="secondary-action" type="button" ${hasSavedCurrentWin ? "disabled" : ""}>
+              ${hasSavedCurrentWin ? "Recorded" : "Enter Leaderboard"}
+            </button>
+          </div>
+          <p id="leaderboardEntryNote" class="champion-entry-note">${hasSavedCurrentWin ? "This championship is already recorded." : "Save this win with 3 initials."}</p>
+          <div class="leaderboard-panel">
+            ${championLeaderboardMarkup(leaderboardEntries.slice(0, 8))}
+          </div>
+        </section>
+        <div class="victory-actions game-modal-actions">
+          <button id="saveLeaderboardActionBtn" class="secondary-action" type="button" ${hasSavedCurrentWin ? "disabled" : ""}>
+            ${hasSavedCurrentWin ? "Leaderboard Saved" : "Enter Leaderboard"}
+          </button>
+          <button id="outcomeRestartBtn" class="next-action" type="button">Start Another Championship Run</button>
+        </div>
+      </div>
+    `;
+    const initialsInput = els.outcomeContent.querySelector("#leaderboardInitialsInput");
+    const saveLeaderboardBtn = els.outcomeContent.querySelector("#saveLeaderboardBtn");
+    const saveLeaderboardActionBtn = els.outcomeContent.querySelector("#saveLeaderboardActionBtn");
+    const leaderboardEntryNote = els.outcomeContent.querySelector("#leaderboardEntryNote");
+    const syncInitialsValue = () => {
+      if (initialsInput instanceof HTMLInputElement) {
+        initialsInput.value = sanitizeInitials(initialsInput.value);
+      }
+    };
+    const submitLeaderboardEntry = () => {
+      if (!(initialsInput instanceof HTMLInputElement) || !(leaderboardEntryNote instanceof HTMLElement)) {
+        return;
+      }
+      const result = saveChampionLeaderboardEntry(initialsInput.value);
+      leaderboardEntryNote.textContent = result.message;
+      if (result.ok) {
+        renderOutcomeModal();
+      }
+    };
+    if (initialsInput instanceof HTMLInputElement) {
+      initialsInput.addEventListener("input", syncInitialsValue);
+      initialsInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          submitLeaderboardEntry();
+        }
+      });
+    }
+    if (saveLeaderboardBtn) {
+      saveLeaderboardBtn.addEventListener("click", submitLeaderboardEntry);
+    }
+    if (saveLeaderboardActionBtn) {
+      saveLeaderboardActionBtn.addEventListener("click", submitLeaderboardEntry);
+    }
+  } else {
+    currentChampionEntryId = null;
+    setOutcomePresentation("gameover", "outcome-card--game outcome-card--gameover");
+    els.outcomeContent.innerHTML = `
+      <div class="game-modal-shell">
+        ${outcomeHeroMarkup({
+          badge: "END",
+          eyebrow: "Season complete",
+          title: "Season Over",
+          detail: opponentName,
+          summary: `The season ended in game ${state.round}. You finished at ${currentScore} points, ${Math.max(0, state.target - currentScore)} short of the target.`
+        })}
+        <section class="game-modal-band game-modal-band--single">
+          ${outcomeMeterMarkup("Bracket progress", `Game ${state.round} / ${state.totalRounds}`, runCompletion, "A new season starts clean from game 1.", "muted")}
+        </section>
+        <section class="game-modal-section">
+          ${outcomeSectionHeadMarkup("Final snapshot", "What this season reached", "A fresh season resets the bracket, but your read on the field carries forward.")}
+          <div class="game-modal-scoreboard">
+            ${outcomeStatMarkup("Reached game", `${state.round}`, "Last matchup played.", "muted")}
+            ${outcomeStatMarkup("Final score", `${currentScore} PTS`, "Score at the finish.", "muted")}
+            ${outcomeStatMarkup("Target", `${state.target} PTS`, "Needed in the last matchup.", "muted")}
+            ${outcomeStatMarkup("Banked assets", `${state.bankedTurns} POSS / ${bankedVpTotal()} PTS`, "Unused rescue resources.", "neutral")}
+          </div>
+        </section>
+        <div class="victory-actions game-modal-actions">
+          <button id="outcomeRestartBtn" class="next-action" type="button">Start Another Season</button>
+        </div>
+      </div>
+    `;
+  }
   els.outcomeContent.querySelector("#outcomeRestartBtn").addEventListener("click", beginNewRunFlow);
 }
 
 function render() {
-  els.supplyHeading.textContent = "Supply";
+  els.supplyHeading.textContent = state.phase === "buy" ? `Available Adds • ${state.coins} momentum • ${state.buys} adds` : "Available Adds";
   els.handHeading.textContent = "Hand";
   renderTableStatusSummary();
   renderRoundRevealBar();
@@ -4698,6 +5272,10 @@ function render() {
 }
 
 function startGame() {
+  clearQaScenarioParam();
+  currentChampionEntryId = null;
+  selectedRescueHelperId = null;
+  cancelRoundSetupLoading();
   state = reduceGame(state, {
     type: "START_GAME",
     seed: els.seedInput.value
@@ -4713,19 +5291,35 @@ function continueSavedGame() {
     refreshWelcomeActions();
     return;
   }
+  currentChampionEntryId = null;
+  selectedRescueHelperId = null;
+  cancelRoundSetupLoading();
   state = savedState;
   showWelcome(false);
   render();
 }
 
 function beginNewRunFlow() {
+  clearQaScenarioParam();
+  currentChampionEntryId = null;
+  selectedRescueHelperId = null;
+  cancelRoundSetupLoading();
+  els.outcomeModal.hidden = true;
   els.seedInput.value = "";
   showWelcome(true);
 }
 
-els.advanceBtn.addEventListener("click", () => dispatch({ type: "ADVANCE" }));
+els.advanceBtn.addEventListener("click", () => {
+  if (!els.advanceBtn.disabled && state.phase === "buy" && !state.pending && !state.reward && !state.lossShop && !state.roundPreview && !state.gameOver) {
+    scrollToTopSmooth();
+  }
+  dispatch({ type: "ADVANCE" });
+});
 els.turnBanner.addEventListener("click", () => {
   if (canTurnBannerAdvance()) {
+    if (state.phase === "buy" && !state.pending && !state.reward && !state.lossShop && !state.roundPreview && !state.gameOver) {
+      scrollToTopSmooth();
+    }
     dispatch({ type: "ADVANCE" });
   }
 });
@@ -4745,8 +5339,11 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderGlossary();
+renderQaQuickLinks();
 showGlossary(false);
-showWelcome(true);
-render();
+if (!maybeLoadQaScenario()) {
+  showWelcome(true);
+  render();
+}
 
 })();

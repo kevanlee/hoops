@@ -226,44 +226,44 @@ export const helperDefs = {
     id: "tipoffScript",
     name: "Tipoff Script",
     cost: 6,
-    text: "Draw +1 card on turn 1 of every round."
+    text: "Draw +1 card on possession 1 of every matchup."
   },
   practiceRhythm: {
     id: "practiceRhythm",
     name: "Practice Rhythm",
     cost: 5,
-    text: "Every 5th turn starts with +1 Coin."
+    text: "Every 5th possession starts with +1 Momentum."
   },
   overtimeClinic: {
     id: "overtimeClinic",
     name: "Overtime Clinic",
     cost: 9,
-    text: "Each round gets +2 extra turns."
+    text: "Each matchup gets +2 extra possessions."
   },
   scoutNotes: {
     id: "scoutNotes",
     name: "Scout Notes",
     cost: 7,
-    text: "Your first buy each round costs 1 less."
+    text: "Your first add each matchup costs 1 less."
   },
   supplyRunner: {
     id: "supplyRunner",
     name: "Supply Runner",
     cost: 8,
-    text: "Start each round with a Silver in your discard pile."
+    text: "Start each matchup with a Chemistry in your discard pile."
   },
   comebackTape: {
     id: "comebackTape",
     name: "Comeback Tape",
     cost: 14,
-    text: "Prevent one run-ending loss and replay that round. Consumed on use.",
+    text: "Prevent one season-ending loss and replay that matchup. Consumed on use.",
     oneShot: true
   },
   extraSession: {
     id: "extraSession",
     name: "Extra Session",
     cost: 11,
-    text: "The first round after you buy this gets +5 turns. Consumed on use.",
+    text: "The first matchup after you buy this gets +5 possessions. Consumed on use.",
     oneShot: true
   }
 };
@@ -271,25 +271,25 @@ export const helperDefs = {
 export const rescueHelperDefs = {
   restartRound: {
     id: "restartRound",
-    name: "Restart This Round",
+    name: "Replay This Matchup",
     cost: { vp: 6 },
-    text: "Reset the current round to turn 1. Paid with banked VP.",
+    text: "Reset the current matchup to possession 1. Paid with banked points.",
     effect: "restartRound"
   },
   addTurn: {
     id: "addTurn",
-    name: "Add 1 Turn",
+    name: "Add 1 Possession",
     cost: { turns: 1 },
-    text: "Gain 1 extra turn immediately. Repeatable.",
+    text: "Gain 1 extra possession immediately. Repeatable.",
     effect: "addTurns",
     turnsAdded: 1,
     repeatable: true
   },
   addFiveTurns: {
     id: "addFiveTurns",
-    name: "Add 5 Turns",
+    name: "Add 5 Possessions",
     cost: { turns: 4 },
-    text: "Gain 5 extra turns immediately for 4 banked turns.",
+    text: "Gain 5 extra possessions immediately for 4 banked possessions.",
     effect: "addTurns",
     turnsAdded: 5
   }
